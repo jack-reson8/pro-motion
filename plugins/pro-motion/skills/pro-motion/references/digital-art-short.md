@@ -57,8 +57,9 @@ Gate (2026-10-26, Jack:「你忘记找配乐了」): pick the music **with the i
 ## E · Iterate and ship
 - **Audio-only change = remux, never re-render.** Use `-map 0:v -map 1:a -c:v copy`, to a **new filename**. If you kill a recorder, kill its ffmpeg child too: a stray child overwrote a delivered file and froze both picture and sound.
 - **Gate before every delivery:**
-  `python3 <skill>/scripts/ship_check.py out/film.mp4 --cuts <section seconds> --music stem_music.wav --sfx stem_sfx.wav`
-  It must print ✓. It checks frozen frames, audio length, LUFS, true peak, crest per section and music over SFX per section. Don't let the user be the tester.
+  `python3 <skill>/scripts/ship_check.py out/film.mp4 --cuts <section seconds> --music stem_music.wav --sfx stem_sfx.wav --hits <every picture key moment>`
+  It must print ✓. It checks frozen frames, audio length, LUFS, true peak, crest per section, music over SFX per section, and that **every** picture key moment sits on a music onset (±60 ms). Aligning one swell and laying the rest of the track over the picture fails: Jack 2026-10-26「视频没和频谱对应起来 属于是乱搞」. Don't let the user be the tester.
+- **Kill rule.** A topic rejected twice on taste is dropped, not patched a third time. Never put people or hands on screen unless they already look good in a still; otherwise imply them with objects.
 - **Post kit.** Write it with the `renhua` skill and show 2–3 alternatives with one-line reasons.
   - Title per §A: a short line, no technique words.
   - Body: hashtags only (topic tags + #数字艺术 #vibecoding #aha这也是艺术 …) plus the BGM credit.

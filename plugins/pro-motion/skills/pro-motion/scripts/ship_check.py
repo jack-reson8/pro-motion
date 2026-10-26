@@ -2,11 +2,12 @@
 """Pre-delivery check for a short film: frames, durations, loudness per section, music vs SFX balance.
 
   python3 ship_check.py out/film.mp4 --cuts 3.5,6 [--music stems/music.wav --sfx stems/sfx.wav]
-                        [--target -10] [--fps 30]
+                        [--target -10] [--fps 30] [--hits 0.38,1.54,3.84]
 
 Prints one table and ✗ lines for: audio shorter than video, frozen / duplicated frames,
 integrated loudness far from target, a section where the limiter crushed the music
-(crest < 10 dB), true peak above 0 dBFS, and any section where SFX is louder than music.
+(crest < 10 dB), true peak above 0 dBFS, any section where SFX is louder than music, and (--hits, needs --music) any picture
+key moment with no music onset within ±60 ms: the picture must be cut to the track, not laid over it.
 Exit code 1 if any ✗. Needs ffmpeg + ffprobe on PATH and numpy.
 """
 import argparse, re, subprocess, sys
@@ -49,6 +50,7 @@ def main():
     ap.add_argument('--music'); ap.add_argument('--sfx')
     ap.add_argument('--target', type=float, default=-10.0)
     ap.add_argument('--fps', type=float, default=0)
+    ap.add_argument('--hits', default='', help='picture key moments (s) that must sit on a music onset')
     o = ap.parse_args()
     bad = []
 
@@ -91,6 +93,27 @@ def main():
             if s > m and m > -60:   # a section with no music on purpose (silent hook) is not a balance error
                 bad.append(f'{a}–{b}s SFX is {s - m:.1f} dB over the music')
         print(line)
+
+    hits = [float(h) for h in o.hits.split(',') if h]
+    if hits and 'music' in stems:
+        from scipy.signal import stft
+        m = stems['music'].mean(1); hop = .01
+        _, _, Z = stft(m, sr, nperseg=2048, noverlap=2048 - int(sr * hop)); S = np.log1p(np.abs(Z) * 100)
+        fl = np.r_[0, np.maximum(0, np.diff(S, axis=1)).sum(0)]; fl /= np.percentile(fl, 99) + 1e-9
+        print('\nhit     onset  error')
+        for h in hits:
+            a = max(0, int((h - .08) / hop)); w = fl[a:int((h + .08) / hop) + 1]
+            ok = np.where(w > .35)[0]
+            if not len(ok):
+                print(f'{h:5.2f}   none'); bad.append(f'{h}s: no music onset within ±80 ms of this picture moment'); continue
+            e = (a + ok[np.argmin(np.abs((a + ok) * hop - h))]) * hop - h
+            print(f'{h:5.2f}   {h + e:5.2f}  {e * 1000:+4.0f} ms')
+            if abs(e) > .06:
+                bad.append(f'{h}s: nearest music onset is {e * 1000:+.0f} ms off')
+    elif hits:
+        bad.append('--hits needs --music stem')
+    elif o.music:
+        bad.append('no --hits given: list the picture key moments so the cut can be checked against the track')
 
     print()
     for b in bad:
