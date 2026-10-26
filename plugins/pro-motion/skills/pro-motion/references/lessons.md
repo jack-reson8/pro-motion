@@ -106,3 +106,4 @@ Rejected six rounds（C→D2→E→E2→夜缎→稿纸）:「一看就是 ai �
 Fix that is now in place: `refs_gate.py` rejects unverified entries anywhere in the entry and needs a real `<name>_sheet.jpg` per entry; `film_gate.py` must pass before a film render; `~/.claude/bin/promo-guard.py` (PreToolUse) blocks `render-fast.js` → .mp4 until it does. Rule: an explainer is a film; "直接出成片" means make the missing artifacts fast; reading references is not reading SKILL.md; after two rejections deepen what was accepted instead of switching style.
 
 - 2026-10-26 秋千：配乐要有「炸点」。Summer 开头匀速钢琴，画面的转变没有落点，Jack:「你这个音乐没选好」。改用《人生的旋转木马》里静默后全团炸开的一秒，对在出隧道那一帧。不用流行歌，用国内人人听过的原声配乐。
+- 2026-10-26 秋千 B：宫崎骏水彩段被夸「很好」，前面灰线稿通勤人群被批「太丑」「太机械」。Jack：「如果人你建不好就不要用人了」。做不到好看的人就不出现人，用物件、影子、重量感暗示人群；冷色的现实段也要做到日历片的材质水平，不能因为是「对比的前半段」就做简陋。配乐要贴情绪：怀旧题材用《那个夏天》这类温柔涌起的曲子，管弦乐全团炸开会被听成「胜利的辉煌」。

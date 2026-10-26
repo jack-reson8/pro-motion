@@ -3,3 +3,4 @@ out/
 stills/
 *.mp4
 .DS_Store
+*.bak-*
