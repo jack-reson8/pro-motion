@@ -39,6 +39,9 @@ Gate (2026-10-26, Jack:「你忘记找配乐了」): pick the music **with the i
   - Identify the track first: cut a 12 s mp3 and `curl -F file=@clip.mp3 https://api.audd.io/`. ShazamKit CLI fails with error 201.
   - Credit the track in the post, and attach the same track from the platform's music library when publishing.
   - Get the best source. xhs default downloads are HE-AAC 56k. Take the highest-`avgBitrate` stream from `__INITIAL_STATE__…video.media.stream` (h265, 128k audio) and download it with a Referer header.
+- **Once identified, use the whole original, not the creator's clip** (2026-10-26, Jack:「下次音乐也未必要一定用一样的片段」). Use the creator's video as the identification route only. Get the full track, e.g. the official upload with the skill's pinned yt-dlp, audio only. Then pick the section that fits both the emotion and the rhythm.
+  - Picture-first: list the picture's key moments (first tear, the transformation, the gust, the last page), then run `python3 scripts/music_fit.py full.wav --dur <film> --hits t1,t2:2,… --quiet 0-1 --swell <t>`. Cut the track at the best offset. The key moments must land on onsets within about ±40 ms; that matters more than which bar the clip starts on.
+  - Music-first (when the track is chosen before the idea): run `music_events.py` instead and time the picture to the events.
 - **Mastered commercial track = 1:1.** Peaks are already at 0 dBFS, so add no gain and no extra limiting. Fit the SFX around the music. Pushing it was heard as "smaller and worse than the original".
 - **SFX are real recordings, synced per event.** Sources:
   - Final Cut Pro library `/Library/Audio/Apple Loops/Apple/Final Cut Pro Sound Effects/`: pencil, room tone, tear, wings, low hit, whoosh, airy. Best first stop.
