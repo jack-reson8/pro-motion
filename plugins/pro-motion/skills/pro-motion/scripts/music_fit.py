@@ -17,7 +17,7 @@ from scipy.signal import stft
 ap = argparse.ArgumentParser()
 ap.add_argument('track'); ap.add_argument('--dur', type=float, required=True)
 ap.add_argument('--hits', default=''); ap.add_argument('--quiet', default=''); ap.add_argument('--swell', default='')
-ap.add_argument('--top', type=int, default=5); ap.add_argument('--step', type=float, default=.01)
+ap.add_argument('--top', type=int, default=5); ap.add_argument('--swell-weight', type=float, default=.02); ap.add_argument('--step', type=float, default=.01)
 o = ap.parse_args()
 
 sr, x = wavfile.read(o.track)
@@ -38,11 +38,12 @@ for off in np.arange(0, max(0, total - o.dur), o.step):
     sc, err = 0., []
     for h, w in hits:
         a, b = fr(off + h - .06), fr(off + h + .06) + 1
-        win = flux[a:b]; k = int(np.argmax(win)); sc += w * win[k]; err.append((a + k) * hop - off - h)
+        dt = (np.arange(a, b) * hop - off - h); win = flux[a:b] * np.exp(-(dt / .025) ** 2)   # closer onsets count more
+        k = int(np.argmax(win)); sc += w * win[k]; err.append(dt[k])
     for a, b in quiet:
         sc -= .02 * max(0, rms_db[fr(off + a):fr(off + b)].mean() + 40)
     for s in swell:
-        sc += .02 * (rms_db[fr(off + s):fr(off + s + 1.5)].mean() - rms_db[fr(off + s - 1.5):fr(off + s)].mean())
+        sc += o.swell_weight * (rms_db[fr(off + s):fr(off + s + 1.5)].mean() - rms_db[fr(off + s - 1.5):fr(off + s)].mean())
     sc -= .5 * max(0, -40 - rms_db[fr(off):fr(off + o.dur)].mean()) / 10                    # avoid silent stretches
     rows.append((sc, off, err))
 rows.sort(key=lambda r: -r[0])
