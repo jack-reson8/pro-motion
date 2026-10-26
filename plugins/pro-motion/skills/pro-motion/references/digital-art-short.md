@@ -10,7 +10,7 @@ Patterns already found (✓ measured on 4 creators and 164 posts, 2026-10):
 - Picture: quiet for the first 2–3 s. The music enters at the moment of transformation.
 - Topic: a memory everyone shares (school notebook, office badge, phone in bed). That is what makes people save and share. Pure abstraction gets likes but no shares.
 
-## B · The idea: one everyday symbol transforms itself
+## B · The idea: one everyday symbol transforms itself (fill the association-chain table in `creative-process.md` first)
 Gate: write the idea as **"<a symbol everyone has touched> → by its own material, becomes → <what it secretly means>"**. Examples:
 - composition-book lines → torn page cells become a flock of birds (梦想 flies away);
 - a fingerprint clock-in → contour mountains;
