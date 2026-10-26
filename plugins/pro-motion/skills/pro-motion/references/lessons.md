@@ -87,3 +87,12 @@ Fix that worked: compare frame by frame with the accepted Tutti Apple cut. Each 
 ## 果味 ≠ 平涂浅灰 + 渐变字；暗场材质才不像网页（2026-10-26，港乐 0243）
 Rejected:「颜色还是有点太丑，不要 web 感」「字渐变没必要，用多了油腻，少用才惊艳」。#F5F5F7 平台 + iOS 系统色 + 渐变大字 = 苹果官网截图，不是片子。
 Fix that worked: a full-screen material shader behind everything (React Bits Silk, rewritten as an offscreen WebGL2 layer drawn into the canvas each frame), tinted by the meaning colour (here the tone level), with solid warm-white type. Use a muted pigment palette (indigo, jade, gamboge, vermilion), not iOS system colours. One accent colour only on the numbers that are the point; one gradient in the whole film (the end card). Rive-style damped springs with squash for the hero, and React Bits BlurText for lines.
+
+## 一个真实小场景 + 一个有来源的光 + 自己变过去 = 「特别好」（2026-10-26，日历 → 落叶）
+Jack：「我去 你这些怎么做的 怎么做得这么好」「日历这个特别好」。没被否掉、第一版就过的原因，按分量排：
+1. 用的是作文本那支的方法加代码，子代理开工前先读 `digital-art-short.md`，没有从零开始。所以每个项目接受了什么、否掉了什么，都要写进 skill。
+2. 搭了一个以厘米为单位的真实小场景，光从左边窗户来，墙上有窗框影和树影，空气里有光柱，飞的纸在墙上和地上投影。
+3. 纸变成叶子是同一张网格的参数在变：纤维变叶脉，撕口变叶边，颜色从日期字往外晕。不是换一张贴图。
+4. 内容是真的：日期从七月初一一直撕到霜降，落在发布当天。红字页变枫叶，黑字页变银杏。
+5. 收尾不停：风把叶堆卷向镜头，近处的叶子带运动模糊。
+这些已经写进 `aesthetic-checklist.md` 的「Set, light & finish」，加上 `vfx-techniques.md` 第 7 节。

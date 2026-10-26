@@ -86,7 +86,7 @@ Don't default to the first association or the style that is easiest to code — 
 - **The ending grows out of the film**: everything converges into the protagonist, which becomes part of the logo.
 - Shot map table: time · music event · picture · transition in · words. Save it as `shotmap.md`.
 
-Run `references/aesthetic-checklist.md` against the shot map before coding.
+Run `references/aesthetic-checklist.md` against the shot map before coding (its "Set, light & finish" block applies to every film and web hero; the strongest transition is `vfx-techniques.md` §7 material morph).
 
 ## 6 · Build
 

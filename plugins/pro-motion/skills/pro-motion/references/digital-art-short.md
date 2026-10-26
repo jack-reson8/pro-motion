@@ -58,7 +58,8 @@ Rejected, with the user's words, so don't repeat them:
   - Body: hashtags only (topic tags + #数字艺术 #vibecoding #aha这也是艺术 …) plus the BGM credit.
   - Cover: the widest, most dynamic frame (hero agents near the camera), **no text on the cover**.
 
-## Worked example
+## Worked examples
+- `~/Desktop/vibecoding/p5-mood-art/samples/calendar/index.html` (direction frame Jack called 「特别好」): real cm-scale set, window light, page mesh morphing into leaves, true lunar dates ending on 霜降. Read it before any new art short; it is the current quality bar.
 `~/Desktop/vibecoding/p5-mood-art/samples/zuowen/` (published 2026-10-26 as 「老师说，梦想要写在纸上」):
 - `index.html`: paper and sky shaders, tear, cells → birds, pulled lines, near birds, camera;
 - `mix.py`: creator BGM 1:1, Final Cut SFX per character, stems;
