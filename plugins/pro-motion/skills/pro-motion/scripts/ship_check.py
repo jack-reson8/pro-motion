@@ -70,8 +70,8 @@ def main():
     print(f'integrated {I:.1f} LUFS (target ≈ {o.target}) · true peak {P:.1f} dBFS')
     if abs(I - o.target) > 3:
         bad.append(f'integrated {I:.1f} LUFS is >3 dB from {o.target}')
-    if P > 0.05:
-        bad.append(f'true peak {P:.1f} dBFS > 0')
+    if P > 0.5:   # limiter is fixed at 0 dB sample peak; AAC adds a few tenths of inter-sample overshoot, which is fine
+        bad.append(f'true peak {P:.1f} dBFS > +0.5 (more than AAC overshoot: something bypassed the limiter)')
 
     cuts = [0.0] + [float(c) for c in o.cuts.split(',') if c] + [min(vd, ad) or vd]
     x, sr = pcm(o.video)
@@ -88,7 +88,7 @@ def main():
         if len(stems) == 2:
             m, s = (db(float(np.sqrt(np.mean(stems[k][int(a * sr):int(b * sr)] ** 2)))) for k in ('music', 'sfx'))
             line += f'  {m:5.1f} {s:5.1f} {m - s:+5.1f}'
-            if s > m:
+            if s > m and m > -60:   # a section with no music on purpose (silent hook) is not a balance error
                 bad.append(f'{a}–{b}s SFX is {s - m:.1f} dB over the music')
         print(line)
 

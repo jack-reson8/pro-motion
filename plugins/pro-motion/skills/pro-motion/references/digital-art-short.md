@@ -23,6 +23,8 @@ Rejected, with the user's words, so don't repeat them:
 - **Flat Canvas-2D primitives** for clouds, willow, silk or flowers: "20 年前动画的感觉".
 - **Clip-art endings.** An ending that "grows" something (line-drawn clouds, sprouts) was called ugly. Motion beats a static image: "动态永远比静态好看". End on many things scattering or flying apart, not on a picture that sits still.
 
+Gate (2026-10-26, Jack:「你忘记找配乐了」): pick the music **with the idea, before the direction frame**. Cut 12 s from each candidate creator video and identify it with AudD. Write the chosen track, its energy envelope (silent lead-in, where it swells) and the source offset into `docs/idea-trail.md`. The direction frame's timing then follows the swell, so you never retime the frame to fit the music later. A frame shown without music is half a deliverable.
+
 ## C · Look: material first, motion always
 - **Natural material is a full-screen fragment shader, never 2D shapes.** Use paper fibre, domain-warped fbm sky, and backlit rims; pass the camera into the shader as a uniform so the parallax is real. Acceptance test: crop to half the screen and there is still texture. See also `lessons.md` 2026-10-26.
 - **Dissolve the symbol into particles.** Each cell, glyph or stroke of the symbol becomes one agent. Draw the symbol into an offscreen canvas and punch `destination-out` holes where agents leave, so the source visibly empties.
