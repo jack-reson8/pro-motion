@@ -16,6 +16,10 @@ build checks (all must pass before site code is committed):
   5. every *-vs-ref entry in style-frames.md has a "Core gap:" line; none of the live ones (not marked 已被否/rejected) is structural
   6. a phone recording (*.mp4) and a phone screenshot sheet exist under <dir>
   7. the code honours prefers-reduced-motion
+  8. <dir>/award-mechanisms.md lists >=6 distinct Awwwards-awarded sites (awwwards.com/sites/... URLs) and every
+     scroll / transition / camera mechanism in the page has a row naming the winner it came from plus measured
+     timing (ms or s, deg, px). Reason: 2026-10-26 Jack, after the scroll beats, chapter seams and 2.5D camera were
+     invented from memory: "记入 promotion 多参考 awwwards 获奖作品".
 """
 import glob, os, re, subprocess, sys
 
@@ -74,6 +78,12 @@ if ship:
     if not glob.glob(os.path.join(D, "**", "*.mp4"), recursive=True):
         bad.append(f"no phone recording (*.mp4) under {d}/ — record drag + taps at 390×844 (see references/web-craft.md W5)")
     src = " ".join(read(p) for p in glob.glob(os.path.join(proj, code, "**", "*.*"), recursive=True) if p.endswith((".js", ".html", ".css")) and "node_modules" not in p)
+    am = read(os.path.join(D, "award-mechanisms.md"))
+    sites = set(re.findall(r"awwwards\.com/sites/[\w-]+", am))
+    rows = [l for l in am.splitlines() if l.startswith("|") and re.search(r"awwwards\.com/sites/", l)]
+    timed = [l for l in rows if re.search(r"\d\s*(ms|s\b|°|deg|px)", l)]
+    if len(sites) < 6 or len(timed) < len(rows) or not rows:
+        bad.append(f"award-mechanisms.md: {len(sites)} Awwwards sites (need ≥6), {len(rows) - len(timed)} rows without measured timing — study winners before inventing a mechanism (references/web-craft.md W1c)")
     if "prefers-reduced-motion" not in src:
         bad.append("code never checks prefers-reduced-motion")
 

@@ -1,6 +1,6 @@
 ---
 name: pro-motion
-description: "Pro Motion: make a high-taste motion-graphics launch film, brand film, TVC or promo video and the unconventional campaign around it, audio first: pick a surprising campaign mechanism (media hijack, fake-broken ads, meme replies, UGC army, FOOH), plan the music as a marketing asset, then render the film in code (canvas to MP4) cut to the beat with AE-style effects. Also builds stylized web pages the same way (official site, landing page, interactive hero: live WebGL type, cutout subjects, try-with-your-photo, waitlist). Use when the user asks for a launch video, product film, brand ad, app promo, motion graphics, stylized animation, viral or guerrilla marketing, a jingle or BGM, a video re-cut to music or localized, or a website / landing page / hero that should look designed. Triggers: 官网, 落地页, 网页首屏, 网站动效, 发布视频, 宣传片, 品牌片, 广告创意, 营销点子, 非常规营销, 事件营销, 病毒传播, 吉祥物人设, 广告配乐, BGM, 开场动画, Suno 提示词, 动效视频, 转场, 特效; プロモーション動画, モーショングラフィックス; 홍보 영상, 모션그래픽; video quảng bá, motion graphics; प्रोमो वीडियो, मोशन ग्राफिक्स."
+description: "Pro Motion: make a high-taste motion-graphics launch film, brand film, TVC or promo video and the unconventional campaign around it, audio first: pick a surprising campaign mechanism, plan the music as a marketing asset, then render the film in code (canvas to MP4) cut to the beat with AE-style effects. Also builds stylized web pages the same way (official site, landing page, interactive hero: live WebGL type, cutout subjects, try-with-your-photo, waitlist). Also makes 小红书 / p5.js digital-art shorts. Use when the user asks for a launch video, product film, brand ad, app promo, motion graphics, stylized animation, viral or guerrilla marketing, a jingle or BGM, a video re-cut to music or localized, or a website / landing page / hero that should look designed. Triggers: p5js, 数字艺术, 艺术短片, 生成艺术, 官网, 落地页, 网页首屏, 网站动效, 发布视频, 宣传片, 品牌片, 广告创意, 营销点子, 非常规营销, 事件营销, 病毒传播, 吉祥物人设, 广告配乐, BGM, 开场动画, Suno 提示词, 动效视频, 转场, 特效; プロモーション動画, モーショングラフィックス; 홍보 영상, 모션그래픽; video quảng bá, motion graphics."
 ---
 
 # Pro Motion — MG film, audio first (launch · brand · TVC · promo)
@@ -9,7 +9,10 @@ A method for making motion-graphics films that read as designed, not templated �
 It was distilled from a real project that went through ~10 rounds: early cuts were rejected as "PPT", "ugly material", "text floating on top", "pop art when I asked for stylized"; later cuts were accepted. **The difference was the method, not the tooling.** Follow the steps in order; each one exists because skipping it failed once.
 
 ## Web pages: same method, different medium (read first if the deliverable is a website)
-A landing page or site hero is a film that waits for a finger. Do **not** start from a page layout. Read `references/web-craft.md` and follow its W0 order: liked reference → `scripts/web_layers.js` layer dump → technique sheet committed **before** site code → `Register:` + style frame beside the reference → build from `assets/web-hero/` → verify like a phone. `python3 scripts/web_gate.py <project>` must print ✓ before the first site commit and `--ship` before the user sees anything. Skipping this order produced "完全不是一个事情, web 感太重" (2026-10-24); following it produced "这回真的很好".
+A landing page or site hero is a film that waits for a finger. Do **not** start from a page layout. Read `references/web-craft.md` and follow its W0 order: liked reference → `scripts/web_layers.js` layer dump → technique sheet committed **before** site code → `Register:` + style frame beside the reference → build from `assets/web-hero/` → verify like a phone. `python3 scripts/web_gate.py <project>` must print ✓ before the first site commit and `--ship` before the user sees anything. Every new scroll / transition / camera mechanism added later also starts from ≥3 Awwwards winners logged in `award-mechanisms.md` with measured timing (web-craft W1c). Skipping this order produced "完全不是一个事情, web 感太重" (2026-10-24); following it produced "这回真的很好".
+
+## Digital-art / p5.js shorts (小红书 艺术短片): read first if the brief is an art piece, not an ad
+Read `references/digital-art-short.md` and write `docs/scene.md` (共性 / 个性 of the named creators) before any idea. The idea must pass its gate: an everyday symbol transforms itself by its own material into what it secretly means. Natural material is a shader, sound is real recordings plus the creator's BGM at 1:1, and `python3 scripts/ship_check.py <film> --cuts … --music … --sfx …` must print ✓ before every delivery.
 
 ## Ideas and brand: process first, cases second
 Before step 1's campaign table and before any style frame, read `references/creative-process.md` and write `docs/idea-trail.md` (purpose line, the product's verb, ≥6 axes, outside mechanism, noun→mechanism table, what the live medium beats, ≤3 fused mechanisms, 3 derived variants each, kill list). For branding or a launch kit, also fill `docs/brand-system.md` from `references/brand-system.md` (verb, material, protagonist, proof, line; tokens; touchpoint matrix) before making assets. Cases (`campaign-cases.md`) and modules (`assets/`) are examples of the output, never the starting point.
@@ -35,6 +38,7 @@ Copy `assets/template/audio-plan.md` into the project (setup does this for new f
 3. **Rails** (§4): tick every box; any unticked box means rewrite the map, not the prompt.
 4. **Prompt** (§5): follow `audio-first.md` §4 (style = identity, tags = placement). Show the user the plan's §1 and §3 plus the prompt. Offer 2–3 directions only while they're still exploring.
 5. **Post** (§6): user generates takes → analyse (step 2) → `tools/audio_post.py` for tuned SFX on exact beats, glow-up muffle, on-twos stutter, loop, Morse / spectrogram signature; loudness with ffmpeg.
+6. **Voice** (narration or character lines): cast it here, not after the picture — read `references/voice-casting.md` (engine settings, one-minute audition walls, Jack's cast list, genre-voice × off-genre-subject contrast).
 
 ## 2 · Analyse the music (the edit is the music)
 
@@ -99,6 +103,15 @@ node tools/render-fast.js "film.html?lang=en" out/film-en.mp4 --dur 20.04 --audi
 bash tools/contact_sheet.sh out/film-en.mp4 stills/check.jpg 0.5,1.0,2.4,...                               # frames at chosen seconds → one image
 $FF -i out/film-en.mp4 -map 0:a -f null - 2>&1 | grep -oE 'time=[0-9:.]+' | tail -1                       # audio must run full length
 ```
+**Token budget (measured 2026-10-26):**
+- Rendering is free. The cost comes from the render → look → fix loop when it runs in the main session. Every step of that loop re-reads the main session's whole context (~200k), and every image read stays in that context.
+- On one day, the review loops of a site and a film were ~30% of all usage, and one session read 78 screenshots.
+- So the main session keeps the taste decisions (direction, shot map, the final look).
+- Core generation stays on Opus (main session or an `model: "opus"` subagent): style frames, shot map, film.js scenes, motion and copy. A Sonnet rewrite of a scene is usually redone, which costs more than it saves.
+- Hand only the mechanical loop to a Sonnet subagent: render, run the code checks, fix concrete bugs (off-screen, overlap, timing), re-render. Give it the shot map, the checklist below and the output path. It returns text plus one compressed sheet.
+- Prefer checks by code over looking: have `render(t)` log text and element boxes to JSON for off-screen and overlap checks, use ffprobe for duration and loudness, and ASR for voice lines.
+- The main session reads at most one ≤1000 px sheet per round.
+
 One check pass per render: read the sheet at every mapped event and transition, fix concrete bugs (off-screen, overlaps, backwards text, seams, unreadable contrast), re-render. Don't ask the user to verify what a sheet can show, and don't loop endlessly — the first draft should already be good. Deliver: `open` the file, clickable links, a side-by-side `index.html` for several cuts; offer 1:1 / 16:9 re-layouts only after the master is approved.
 
 ## 8 · Iterate by timestamp
@@ -107,7 +120,7 @@ Take feedback as "time → problem", fix only that, re-render (seconds, not minu
 
 ## Files
 
-- `scripts/` — `setup.sh`, `analyze_music.py`, `audio_post.py`, `render-fast.js`, `contact_sheet.sh`, `ref_frames.sh`, `refs_gate.py`, `music_events.py`, `cutout.swift`, `faces.swift`, `web_layers.js` (decode a reference site's layers), `web_scroll.js` (scroll contact sheet + video of any page or prototype), `web_gate.py` (web order gate)
+- `scripts/` — `setup.sh`, `analyze_music.py`, `audio_post.py`, `render-fast.js`, `contact_sheet.sh`, `ref_frames.sh`, `refs_gate.py`, `music_events.py`, `cutout.swift`, `faces.swift`, `web_layers.js` (decode a reference site's layers), `web_scroll.js` (scroll contact sheet + video of any page or prototype), `web_gate.py` (web order gate), `ship_check.py` (frames, LUFS, crest and music-over-SFX per section before delivery)
 - `assets/template/` — `campaign.md`, `audio-plan.md`, `film.html`, `film.js` (8-second runnable demo), `motion-lib.js`, `fx-demo.html` + `fx-demo.js` (one second per effect), OFL handwriting fonts
 - `assets/web-hero/` — the accepted tutti.pics engine: `src/index.html` + `src/strings.json` template, `public/hero.js` (WebGL type wall, looks, flash, code/poster/404 pages), `try.js` (local segmentation), `join.js` + `functions/` + `schema.sql` (waitlist on Pages + D1), `tools/build.js` (i18n pages + font subsets), `tools/og.js` (share cards)
-- `references/` — `creative-process.md` (how ideas are found: eight moves + tests), `brand-system.md` (coherent brand: core, tokens, touchpoint matrix, order), `web-craft.md` (web order, recipe, pitfalls), `unconventional-marketing.md`, `campaign-cases.md`, `audio-first.md`, `vfx-techniques.md`, `sourcing.md`, `research-notes.md`, `aesthetic-checklist.md`, `lessons.md`
+- `references/` — `creative-process.md` (how ideas are found: eight moves + tests), `brand-system.md` (coherent brand: core, tokens, touchpoint matrix, order), `web-craft.md` (web order, recipe, pitfalls), `digital-art-short.md` (小红书 art shorts: scene, symbol gate, look, sound, post kit), `unconventional-marketing.md`, `campaign-cases.md`, `audio-first.md`, `vfx-techniques.md`, `sourcing.md`, `research-notes.md`, `aesthetic-checklist.md`, `lessons.md`

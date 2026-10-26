@@ -1,0 +1,103 @@
+#!/usr/bin/env python3
+"""Pre-delivery check for a short film: frames, durations, loudness per section, music vs SFX balance.
+
+  python3 ship_check.py out/film.mp4 --cuts 3.5,6 [--music stems/music.wav --sfx stems/sfx.wav]
+                        [--target -10] [--fps 30]
+
+Prints one table and ✗ lines for: audio shorter than video, frozen / duplicated frames,
+integrated loudness far from target, a section where the limiter crushed the music
+(crest < 10 dB), true peak above 0 dBFS, and any section where SFX is louder than music.
+Exit code 1 if any ✗. Needs ffmpeg + ffprobe on PATH and numpy.
+"""
+import argparse, re, subprocess, sys
+import numpy as np
+
+
+def run(cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    return p.stdout + p.stderr
+
+
+def dur(path, stream):
+    out = run(['ffprobe', '-v', 'error', '-select_streams', stream, '-show_entries', 'stream=duration',
+               '-of', 'csv=p=0', path]).strip().splitlines()
+    return float(out[0]) if out and out[0] not in ('', 'N/A') else 0.0
+
+
+def pcm(path, sr=48000):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vn', '-ac', '2', '-ar', str(sr), '-f', 'f32le', '-'],
+                         capture_output=True).stdout
+    return np.frombuffer(raw, np.float32).reshape(-1, 2), sr
+
+
+def lufs(path, a=None, b=None):
+    trim = [] if a is None else ['-ss', str(a), '-t', str(b - a)]
+    out = run(['ffmpeg', '-hide_banner', '-nostats', *trim, '-i', path, '-vn', '-af', 'ebur128=peak=true', '-f', 'null', '-'])
+    i = re.findall(r'I:\s+(-?[\d.]+) LUFS', out)
+    p = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', out)
+    return (float(i[-1]) if i else float('nan')), (float(p[-1]) if p else float('nan'))
+
+
+def db(x):
+    return 20 * np.log10(max(x, 1e-9))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('video')
+    ap.add_argument('--cuts', default='', help='section boundaries in seconds, e.g. 3.5,6')
+    ap.add_argument('--music'); ap.add_argument('--sfx')
+    ap.add_argument('--target', type=float, default=-10.0)
+    ap.add_argument('--fps', type=float, default=0)
+    o = ap.parse_args()
+    bad = []
+
+    vd, ad = dur(o.video, 'v:0'), dur(o.video, 'a:0')
+    print(f'video {vd:.2f}s · audio {ad:.2f}s')
+    if ad < vd - 0.1:
+        bad.append(f'audio ends {vd - ad:.2f}s before the picture')
+
+    fps = o.fps or eval(run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                             'stream=r_frame_rate', '-of', 'csv=p=0', o.video]).strip() or '30')
+    shown = len(re.findall(r' n:\s*\d+ +pts:', run(['ffmpeg', '-hide_banner', '-i', o.video, '-an', '-vf',
+                                             'mpdecimate=hi=64:lo=32:frac=0.1,showinfo', '-f', 'null', '-'])))
+    expect = round(vd * fps)
+    print(f'distinct frames {shown} / {expect}')
+    if shown < 0.9 * expect:
+        bad.append(f'only {shown} of {expect} frames differ: picture froze somewhere (killed recorder? stale file?)')
+
+    I, P = lufs(o.video)
+    print(f'integrated {I:.1f} LUFS (target ≈ {o.target}) · true peak {P:.1f} dBFS')
+    if abs(I - o.target) > 3:
+        bad.append(f'integrated {I:.1f} LUFS is >3 dB from {o.target}')
+    if P > 0.05:
+        bad.append(f'true peak {P:.1f} dBFS > 0')
+
+    cuts = [0.0] + [float(c) for c in o.cuts.split(',') if c] + [min(vd, ad) or vd]
+    x, sr = pcm(o.video)
+    stems = {k: pcm(v)[0] for k, v in (('music', o.music), ('sfx', o.sfx)) if v}
+    print('\nsection        LUFS   crest  ' + ('music  sfx   m-s' if len(stems) == 2 else ''))
+    for a, b in zip(cuts, cuts[1:]):
+        seg = x[int(a * sr):int(b * sr)]
+        if not len(seg):
+            continue
+        rms = float(np.sqrt(np.mean(seg ** 2))); crest = db(np.abs(seg).max()) - db(rms)
+        line = f'{a:5.2f}–{b:5.2f}  {lufs(o.video, a, b)[0]:6.1f}  {crest:5.1f}'
+        if crest < 10:
+            bad.append(f'{a}–{b}s crest {crest:.1f} dB < 10: limiter is crushing it, lower the pre-gain')
+        if len(stems) == 2:
+            m, s = (db(float(np.sqrt(np.mean(stems[k][int(a * sr):int(b * sr)] ** 2)))) for k in ('music', 'sfx'))
+            line += f'  {m:5.1f} {s:5.1f} {m - s:+5.1f}'
+            if s > m:
+                bad.append(f'{a}–{b}s SFX is {s - m:.1f} dB over the music')
+        print(line)
+
+    print()
+    for b in bad:
+        print('✗', b)
+    print('✓ ship it' if not bad else f'{len(bad)} problem(s)')
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == '__main__':
+    main()

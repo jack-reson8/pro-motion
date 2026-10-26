@@ -77,3 +77,13 @@ Rule: copying is allowed only inside the technique sheet. A direction fuses **�
 
 ## Fonts must be local before a parallel render (2026-10-25, Copy That film)
 Stills rendered fine, but the full parallel render died twice with "Navigation timeout of 30000 ms": every tab fetched Google Fonts over a slow network. Download the faces into the project (`fonts.css` + files; for CJK use an installed variable font or a `&text=` subset) and link them locally before `render-fast.js`.
+
+- 2026-10-26 p5-mood-art：云画成一个模糊椭圆、柳条画成一条直线摆、牡丹用几层同形贝塞尔，被评"20 年前动画的感觉，完全不行"（颜色本身被认可）。自然物（云、雾、水、绸、花瓣）不要用 Canvas 2D 基本图形拼，直接上全屏片元着色器：域扭曲 fbm 做云，沿光线偏移取样做背光金边，绸缎用斜向褶皱 + pow 高光 + 边缘透光 + 高频丝线噪声，远景用失焦光斑。验收看"细节密度"：放大到一半屏幕还有纹理才算过。
+
+## 讲解片的「果味」= 一屏一句话 + 一个主体，不是 iOS 配色的信息图（2026-10-26，港乐 0243 EP.01）
+Rejected:「不知道是字体配色还是排版，看起来不高级」。那一版用了 iOS 系统色和 SF 字体，但每屏堆了标题、图表、图例、标注、脚注、出处和字幕；四个满饱和色平涂圆角块，看起来像儿童教具；内容左对齐，层级很平。
+Fix that worked: compare frame by frame with the accepted Tutti Apple cut. Each screen gets one centred line plus one hero filling 60–80% of the frame; colour goes only on the hero, as a gradient that reads as light; numbers are huge gradient type; the legend appears once; subtitles are small and grey. For data explainers the hero is the subject itself (here, the giant lyric character riding its pitch, with a glowing melody line behind it).
+
+## 果味 ≠ 平涂浅灰 + 渐变字；暗场材质才不像网页（2026-10-26，港乐 0243）
+Rejected:「颜色还是有点太丑，不要 web 感」「字渐变没必要，用多了油腻，少用才惊艳」。#F5F5F7 平台 + iOS 系统色 + 渐变大字 = 苹果官网截图，不是片子。
+Fix that worked: a full-screen material shader behind everything (React Bits Silk, rewritten as an offscreen WebGL2 layer drawn into the canvas each frame), tinted by the meaning colour (here the tone level), with solid warm-white type. Use a muted pigment palette (indigo, jade, gamboge, vermilion), not iOS system colours. One accent colour only on the numbers that are the point; one gradient in the whole film (the end card). Rive-style damped springs with squash for the hero, and React Bits BlurText for lines.
