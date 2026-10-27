@@ -31,7 +31,7 @@
 - Techniques that were seen but not used, and were the distinctive part: Promare's flat polygon light and neon fields with zero gradients; Mind Game's mid-shot switches between drawing styles and photo collage; P5 anime's repeated framing (same train window, changing passengers); P5's silhouette crowds and graphic city maps.
 
 ## Music (audio-first, from a launch where the track was made from scratch)
-- Starting the picture before the track was locked wasted rounds; the user calls audio first "the most important". Plan the music as a campaign asset first (`references/audio-first.md`).
+- (Ads and brand films only; art shorts are picture first, `digital-art-short.md` §0.) Starting the picture before the track was locked wasted rounds; the user calls audio first "the most important". Plan the music as a campaign asset first (`references/audio-first.md`).
 - Prompts listing many electronic genre tags came back as generic EDM; prompts naming concrete acoustic instruments over a live-player foundation came back tasteful.
 - Generators ignore precise seconds and default to slow intros; state "starts at full energy, no intro" and "biggest peak at the end for the logo", then fix timing in post.
 - AI crowd vocals sound fake unless the recording situation is described; whispers and stuttered brand names were rejected; the brand name works best shouted by a group at a few key moments.
@@ -109,3 +109,5 @@ Fix that is now in place: `refs_gate.py` rejects unverified entries anywhere in 
 - 2026-10-26 秋千 B：宫崎骏水彩段被夸「很好」，前面灰线稿通勤人群被批「太丑」「太机械」。Jack：「如果人你建不好就不要用人了」。做不到好看的人就不出现人，用物件、影子、重量感暗示人群；冷色的现实段也要做到日历片的材质水平，不能因为是「对比的前半段」就做简陋。配乐要贴情绪：怀旧题材用《那个夏天》这类温柔涌起的曲子，管弦乐全团炸开会被听成「胜利的辉煌」。
 - 2026-10-26 童年题材废掉（秋千 → 萤火虫，三轮都被否）。核心反思：① 画面每个关键点都要卡在音乐起音上，用 `ship_check.py --hits` 验，只对一个涌起点不算；② 人做不好就不出现，跑步小孩被说「太丑」；③ 同一选题审美被否两次就换题，不在上面堆版本，「浪费我时间」。
 - 2026-10-27 键盘→钢琴 v2 被说「土」：炸点后跳去紫金夕阳海面＋城市天际线＋烟花＋孔明灯＝屏保式奇观堆砌。日历好在一个真实房间到底、一束有来由的光、两三种克制的颜色、变化在同一物理空间里发生。规则：「内心世界」不要换成奇幻大场景，用同一房间里的光和物件被带动来表现；炸点之后先删元素，不加元素。
+
+- 2026-10-27 · p5.js 短片永远按作文本 / 日历的顺序：并行方向帧 → 挑 → 改弱点 → 再卡音乐。Jack:「画面好看第一位 后面再根据音乐调整」「千万不要用低劣的图形拼」。秋千、萤火虫、键盘都是先锁音乐、直接做成片、用图形拼场面，结果「土」。
