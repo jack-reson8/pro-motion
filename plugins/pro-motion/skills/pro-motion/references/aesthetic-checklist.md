@@ -2,6 +2,16 @@
 
 Each line came from a real rejection or acceptance (launch films, web heroes, 小红书 art shorts). The "Set, light & finish" block is what separated the accepted calendar short (2026-10-26, 「特别好」) from the earlier "20 年前动画" rounds — it applies to every kind of film and to web heroes.
 
+## Premium floor 不廉价 (every picture: film, art short, explainer, web hero, post image) — check this first
+Jack 2026-10-27:「不显得廉价 高级有审美是很重要的」. A frame looks cheap when something on it was never given material, depth or finish. `scripts/premium_check.py <video or stills>` must print ✓ on every style frame and render (`ship_check.py` runs it): it fails flat fills (>1 % of tiles one flat colour) and missing grain. Accepted 日历 / 作文本 measure 0 % flat; rejected 键盘 16.5 %, 下雨 30.9 %, 秋千 8.8 %. Then look for the rest:
+- [ ] **Material everywhere.** Every surface is computed per pixel: shader noise, fibre, haze, lit gradients with noise. No flat fills, no default vector shapes, no clouds / trees / buildings / instruments made of primitives (「20 年前动画」「千万不要用低劣的图形拼」). Canvas 2D is for small agents and for printing text into textures.
+- [ ] **Depth on every agent.** Its z sets size, haze toward the background colour and lower contrast far away; near ones get motion blur and ghost copies; 2–4 hero agents pass the camera. 作文本's birds are plain 2D, but they have all of this plus ink colour and the finish pass, so they don't look cheap.
+- [ ] **Colour from one light.** Ink colours (paper white → ink purple), never pure #000 / #fff / pure RGB; lights and shadows take their temperature from the one motivated light; at most one accent.
+- [ ] **Finish pass on every frame**: bloom on highlights, vignette, grain. A raw render is never delivered.
+- [ ] **Restraint.** One set, one idea, one transformation. Nothing is added "to make it bigger": fireworks, lanterns, skylines and starfields stacked after the hit read 「土」.
+- [ ] **No people or hands** unless a still of them already looks good; imply them with objects (an invisible hand tears the page).
+- [ ] **Bad → good pairs.** Cloud ellipse → domain-warped fbm cloud bank lit from one side. Flat black night office → monitor light falling off across a textured desk, dust in the beam. Polygon piano → keep the keyboard and let its own material change. Flat UI panel → the product's real screen inside a lit, grained scene.
+
 ## Story & continuity
 - [ ] There is one protagonist (object / shape / mascot) visible or implied in every scene, and it ends inside the logo.
 - [ ] No scene is "a frame whose content swaps on the beat" — that reads as PPT even inside one continuous camera.

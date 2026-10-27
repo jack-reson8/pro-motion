@@ -1,9 +1,17 @@
 ---
 name: pro-motion
-description: "Pro Motion: make a high-taste motion-graphics launch film, brand film, TVC, promo or explainer / data video and the unconventional campaign around it, audio first: pick a surprising campaign mechanism, plan the music as a marketing asset, then render the film in code (canvas to MP4) cut to the beat with AE-style effects. Also builds stylized web pages the same way (official site, landing page, interactive WebGL hero, waitlist). Also makes 小红书 / p5.js digital-art shorts. Use when the user asks for a launch video, explainer or knowledge video, product film, brand ad, app promo, motion graphics, stylized animation, viral or guerrilla marketing, a jingle or BGM, a video re-cut to music or localized, or a website / landing page / hero that should look designed. Triggers: 讲解视频, 知识视频, 数据视频, 科普视频, p5js, 数字艺术, 艺术短片, 生成艺术, 官网, 落地页, 网页首屏, 网站动效, 发布视频, 宣传片, 品牌片, 广告创意, 营销点子, 非常规营销, 事件营销, 病毒传播, 吉祥物人设, 广告配乐, BGM, 开场动画, Suno 提示词, 动效视频, 转场, 特效; プロモーション動画, モーショングラフィックス; 홍보 영상, 모션그래픽; video quảng bá, motion graphics."
+description: "Pro Motion: make a high-taste motion-graphics launch film, brand film, TVC, promo or explainer / data video and the unconventional campaign around it (never-cheap picture floor): pick a surprising campaign mechanism, plan the music as a marketing asset, then render the film in code (canvas to MP4) cut to the beat with AE-style effects. Also builds stylized web pages the same way (official site, landing page, interactive WebGL hero, waitlist). Also makes 小红书 / p5.js digital-art shorts. Use when the user asks for a launch video, explainer or knowledge video, product film, brand ad, app promo, motion graphics, stylized animation, viral or guerrilla marketing, a jingle or BGM, a video re-cut to music or localized, or a website / landing page / hero that should look designed. Triggers: 讲解视频, 知识视频, 数据视频, 科普视频, p5js, 数字艺术, 艺术短片, 生成艺术, 官网, 落地页, 网页首屏, 网站动效, 发布视频, 宣传片, 品牌片, 广告创意, 营销点子, 非常规营销, 事件营销, 病毒传播, 吉祥物人设, 广告配乐, BGM, 开场动画, Suno 提示词, 动效视频, 转场, 特效, 高级感, 太廉价, 太土, 不好看; プロモーション動画; 홍보 영상; video quảng bá."
 ---
 
 # Pro Motion — MG film, audio first (launch · brand · TVC · promo · explainer)
+
+**Route first, then the order and the gate for that route.** Every route also passes the **Premium floor** at the top of `references/aesthetic-checklist.md` (`scripts/premium_check.py` ✓ on every style frame and render): Jack 2026-10-27「不显得廉价 高级有审美是很重要的」.
+
+| Making | Order to follow | Gate before showing |
+|---|---|---|
+| Launch / brand film, TVC, promo, explainer | steps 1–8 below (audio first) | `film_gate.py` before render, `premium_check.py` on the render |
+| 小红书 / p5.js art short | `references/digital-art-short.md` §0 (picture first: parallel silent direction frames, then music) | `premium_check.py` on each frame, `ship_check.py --hits` on delivery |
+| Website, landing page, hero | `references/web-craft.md` W0 | `web_gate.py`, then `--ship` |
 
 **Explainer, knowledge, data and 科普 videos follow the same steps.** A voice-led explainer is not an exception: the voice + BGM mix is the track (step 2 runs on it), the data screens need real references and three style frames like any film, and every screen change goes in the shot map. On 2026-10-26 a data explainer (港乐 0243 EP.01) treated itself as "not a promo", skipped steps 2–5 and was rejected six rounds running.
 
@@ -76,7 +84,7 @@ For each reference write a **technique sheet** entry (`### name` in `refs/techni
 
 Don't default to the first association or the style that is easiest to code — if a direction can be named by one familiar label ("pop art", "flat", "Y2K", "clean SaaS") it is probably not new enough.
 1. Propose **3 clearly different directions**, each = a style family + 2–3 *named techniques* from the technique sheets or `references/vfx-techniques.md` (AE / Blender / anime devices with sources, parameters and the `motion-lib.js` call) + the material it needs. Render `fx-demo.html` stills if the user needs to see the vocabulary first.
-2. Render **one style frame each** (`node tools/render-fast.js "film.html?dir=a" stills/ --stills 1.2` — a still at the key moment, or a 2-second loop) and show them side by side.
+2. Render **one style frame each** (`node tools/render-fast.js "film.html?dir=a" stills/ --stills 1.2` — a still at the key moment, or a 2-second loop), run `scripts/premium_check.py stills/*.png` (a frame that fails is fixed before anyone sees it), and show them side by side.
 3. The user picks or mixes. Only then write the shot map.
 
 ## 5 · Story: protagonist + shot map
@@ -121,11 +129,11 @@ One check pass per render: read the sheet at every mapped event and transition, 
 
 ## 8 · Iterate by timestamp
 
-Take feedback as "time → problem", fix only that, re-render (seconds, not minutes). When feedback is about taste ("PPT", "ugly", "not stylized enough"), go back to steps 3–4 instead of patching. Record new rejections / acceptances in `references/lessons.md`.
+Take feedback as "time → problem", fix only that, re-render (seconds, not minutes); keep what was praised untouched. When feedback is about taste ("PPT", "ugly", 「廉价」「土」, "not stylized enough"), go back to steps 3–4 (art shorts: §0 step 3) instead of patching, and run the Premium floor list line by line against the rejected frame first. Record new rejections / acceptances in `references/lessons.md`.
 
 ## Files
 
-- `scripts/` — `setup.sh`, `analyze_music.py`, `audio_post.py`, `render-fast.js`, `contact_sheet.sh`, `ref_frames.sh`, `refs_gate.py` (rejects 待核 / 未抽帧 / 凭记忆 entries and entries without a real sheet), `film_gate.py` (render gate: refs + shotmap + events.json + 3 style frames), `music_events.py`, `cutout.swift`, `faces.swift`, `web_layers.js` (decode a reference site's layers), `web_scroll.js` (scroll contact sheet + video of any page or prototype), `web_gate.py` (web order gate), `music_fit.py` (picture-first: best offset in a full track so hits land on the picture's key moments), `ship_check.py` (frames, LUFS, crest and music-over-SFX per section before delivery)
+- `scripts/` — `setup.sh`, `analyze_music.py`, `audio_post.py`, `render-fast.js`, `contact_sheet.sh`, `ref_frames.sh`, `refs_gate.py` (rejects 待核 / 未抽帧 / 凭记忆 entries and entries without a real sheet), `film_gate.py` (render gate: refs + shotmap + events.json + 3 style frames), `music_events.py`, `cutout.swift`, `faces.swift`, `web_layers.js` (decode a reference site's layers), `web_scroll.js` (scroll contact sheet + video of any page or prototype), `web_gate.py` (web order gate), `music_fit.py` (picture-first: best offset in a full track so hits land on the picture's key moments), `ship_check.py` (frames, LUFS, crest, music-over-SFX per section, music onsets under `--hits`, and the premium floor before delivery), `premium_check.py` (cheapness floor on any video or still: flat fills, missing grain)
 - `assets/template/` — `campaign.md`, `audio-plan.md`, `art-brief.md` (direction-frame brief for art shorts), `film.html`, `film.js` (8-second runnable demo), `motion-lib.js`, `fx-demo.html` + `fx-demo.js` (one second per effect), OFL handwriting fonts
 - `assets/web-hero/` — the accepted tutti.pics engine: `src/index.html` + `src/strings.json` template, `public/hero.js` (WebGL type wall, looks, flash, code/poster/404 pages), `try.js` (local segmentation), `join.js` + `functions/` + `schema.sql` (waitlist on Pages + D1), `tools/build.js` (i18n pages + font subsets), `tools/og.js` (share cards)
 - `references/` — `creative-process.md` (how ideas are found: eight moves + tests), `brand-system.md` (coherent brand: core, tokens, touchpoint matrix, order), `web-craft.md` (web order, recipe, pitfalls), `digital-art-short.md` (小红书 art shorts: scene, symbol gate, look, sound, post kit), `unconventional-marketing.md`, `campaign-cases.md`, `audio-first.md`, `vfx-techniques.md`, `sourcing.md`, `research-notes.md`, `aesthetic-checklist.md`, `lessons.md`

@@ -10,7 +10,7 @@ integrated loudness far from target, a section where the limiter crushed the mus
 key moment with no music onset within ±60 ms: the picture must be cut to the track, not laid over it.
 Exit code 1 if any ✗. Needs ffmpeg + ffprobe on PATH and numpy.
 """
-import argparse, re, subprocess, sys
+import os, argparse, re, subprocess, sys
 import numpy as np
 
 
@@ -51,6 +51,7 @@ def main():
     ap.add_argument('--target', type=float, default=-10.0)
     ap.add_argument('--fps', type=float, default=0)
     ap.add_argument('--hits', default='', help='picture key moments (s) that must sit on a music onset')
+    ap.add_argument('--no-premium', action='store_true', help='skip the premium_check.py picture floor (flat fills, missing grain)')
     o = ap.parse_args()
     bad = []
 
@@ -118,6 +119,11 @@ def main():
     print()
     for b in bad:
         print('✗', b)
+    if not o.no_premium:                                   # picture floor: no flat fills, grain present (premium_check.py)
+        import subprocess
+        r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'premium_check.py'), o.video, '--every', '1'], capture_output=True, text=True)
+        print('\n' + r.stdout.strip())
+        if r.returncode: bad.append('picture looks cheap: flat fills or no grain (premium_check.py)')
     print('✓ ship it' if not bad else f'{len(bad)} problem(s)')
     sys.exit(1 if bad else 0)
 
