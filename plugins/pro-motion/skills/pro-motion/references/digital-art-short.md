@@ -65,6 +65,13 @@ Gate (2026-10-26, Jack:「你忘记找配乐了」): pick the music **with the i
   - Body: hashtags only (topic tags + #数字艺术 #vibecoding #aha这也是艺术 …) plus the BGM credit.
   - Cover: the widest, most dynamic frame (hero agents near the camera), **no text on the cover**.
 
+## F · Process that produced the good ones (作文本、日历) vs the 「土」 ones (秋千、萤火虫、键盘), 2026-10-27
+Jack:「你去看一下你做它的流程和做日历还有做那个作文的时候有什么区别」. The tooling was the same; the order was not.
+1. **Direction frame first.** Calendar shipped a 10 s direction frame, two directions in parallel, Jack picked, then the film. The rejected ones went straight to a finished film, so the look was never judged before audio, SFX and timing were stacked on it.
+2. **The brief names one real place and its materials, never "big / lively / beautiful".** Calendar's brief: wall calendar, thin paper, torn fibres, backlit translucency, fibre → vein. Keys' brief asked for 「要大、要热闹、要美（城市灯海/星河/音乐厅）」 and got fireworks, lanterns, a skyline: screensaver kitsch. Write materials and one motivated light, not adjectives.
+3. **Transform into natural matter rendered by shaders.** Paper → birds/sky, page → leaf. Man-made → fantasy set pieces built from primitives reads cheap.
+4. **Picture first, then fit the music.** Calendar's picture was approved, then music_fit found the offset. Per-note choreography written into the first brief makes the agent spend its effort on timing instead of the look; lock the look, then cut to the track.
+
 ## Worked examples
 - `~/Desktop/vibecoding/p5-mood-art/samples/calendar/index.html` (direction frame Jack called 「特别好」): real cm-scale set, window light, page mesh morphing into leaves, true lunar dates ending on 霜降. Read it before any new art short; it is the current quality bar.
 `~/Desktop/vibecoding/p5-mood-art/samples/zuowen/` (published 2026-10-26 as 「老师说，梦想要写在纸上」):
