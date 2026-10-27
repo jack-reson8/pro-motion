@@ -1,6 +1,14 @@
 # Digital-art shorts (p5.js / generative / 小红书 艺术短片)
 
-Read this when the brief is an art piece, not an ad: a 7–15 s generative or p5.js short for Xiaohongshu / Douyin / IG, "数字艺术", "p5js", "情绪短片", "aha这也是艺术". Steps 1–8 of SKILL.md still apply (audio map, references, style frames, deterministic render); this file changes **what the idea is, how it looks, how it sounds and how it is posted**. Distilled from the p5-mood-art project (2026-10-25/26): about 12 rejected directions, then one accepted and published film.
+Read this when the brief is an art piece, not an ad: a 7–15 s generative or p5.js short for Xiaohongshu / Douyin / IG, "数字艺术", "p5js", "情绪短片", "aha这也是艺术". This file **replaces SKILL.md steps 1b–5** (audio-first, refs gate, three style frames) with the §0 order; SKILL.md steps 6–8 (deterministic render, verify, iterate by timestamp) still apply. Distilled from the p5-mood-art project (2026-10-25/27): about 12 rejected directions, two accepted films (作文本, 日历), then three 「土」 ones made out of this order.
+
+## 0 · The order (this is how 作文本 and 日历 were made; skipping a step is how 秋千 / 萤火虫 / 键盘 failed)
+1. `docs/scene.md` once per account (§A).
+2. Association-chain table, ≥6 rows on different life axes (`creative-process.md`). Keep only rows where: the bridge is **natural matter** a shader renders well (birds, leaves, rain, sky, water) · it reads **without a person on screen** · it happens in **one set** (one page and its sky, one wall and its floor). Strap → swing, keyboard → piano and office → field each failed one of these.
+3. **2–3 direction frames in parallel**: 10 s, silent, one Opus agent each, prompt = `assets/template/art-brief.md`. Show them side by side. 「不需要出图」 removes the contact sheet, never this step; "it's slow" is answered by running directions in parallel, not by merging frame and film.
+4. The user picks. Fix only what was named weak (by the user or by the agent's own "weakest point"); keep what was praised (「前面的镜头非常好」 → only the second half was replaced).
+5. Music, after the look is approved: candidates can be searched while the frames render, but the picture is not timed to them. Find the explosion point / run `music_fit.py` on the approved picture's key moments (§D). Per-note choreography, if any, is a second pass that only moves timing constants.
+6. Real SFX per event, `mix.py`, `ship_check.py --hits`, post kit (§D–E).
 
 ## A · Before any idea: read the scene, write `docs/scene.md`
 Scrape 20–40 posts of the creators the user names, plus the top posts for the genre tags. Use `node tools/xhs.js` if the project has it; otherwise the browser. For each post, log the title, the body, the first 2 s, when the music enters, the cover frame and likes. Then write two lists. **共性** is what all the winners share; you must keep these. **个性** is the angle nobody is doing; your film lives there.
@@ -16,14 +24,14 @@ Gate: write the idea as **"<a symbol everyone has touched> → by its own materi
 - a fingerprint clock-in → contour mountains;
 - a falling stock chart → a ski slope.
 
-The change must have a cause the viewer can read in one view. The symbol's own parts (its lines, cells, characters) become the new thing. Do not cut to something new. Propose ≥6 symbols on different axes, pick 3, make 3 style frames (SKILL.md §4).
+The change must have a cause the viewer can read in one view. The symbol's own parts (its lines, cells, characters) become the new thing. Do not cut to something new. Propose ≥6 symbols on different axes, pick 2–3, make them as direction frames (§0 step 3).
 Rejected, with the user's words, so don't repeat them:
 - **Abstract squares / grids / "modern art" looks.** Squares and grids that only read as "modern art" were rejected four times as "看不出含义".
 - **Meaning hidden in voice or text.** A meaning carried only by a voice clip or by text was rejected: "看不出含义", "还是普". The meaning must be readable from the picture alone.
 - **Flat Canvas-2D primitives** for clouds, willow, silk or flowers: "20 年前动画的感觉".
 - **Clip-art endings.** An ending that "grows" something (line-drawn clouds, sprouts) was called ugly. Motion beats a static image: "动态永远比静态好看". End on many things scattering or flying apart, not on a picture that sits still.
 
-Gate (2026-10-26, Jack:「你忘记找配乐了」): pick the music **with the idea, before the direction frame**. Cut 12 s from each candidate creator video and identify it with AudD. Write the chosen track, its energy envelope (silent lead-in, where it swells) and the source offset into `docs/idea-trail.md`. The direction frame's timing then follows the swell, so you never retime the frame to fit the music later. A frame shown without music is half a deliverable.
+Music timing (2026-10-26, Jack:「你忘记找配乐了」, corrected 2026-10-27): that complaint came when the film was **shipped** without music, not at the direction frame; the calendar frame was silent and was called 「特别好」. So: search and identify candidate tracks (AudD on a 12 s cut) while the direction frames render, write them into `docs/idea-trail.md`, and cut the music to the approved picture (§0 step 5). Never ship a film without music; never put note timing into a direction-frame brief.
 
 ## C · Look: material first, motion always
 - **Natural material is a full-screen fragment shader, never 2D shapes.** Use paper fibre, domain-warped fbm sky, and backlit rims; pass the camera into the shader as a uniform so the parallax is real. Acceptance test: crop to half the screen and there is still texture. See also `lessons.md` 2026-10-26.
@@ -71,6 +79,7 @@ Jack:「你去看一下你做它的流程和做日历还有做那个作文的时
 2. **The brief names one real place and its materials, never "big / lively / beautiful".** Calendar's brief: wall calendar, thin paper, torn fibres, backlit translucency, fibre → vein. Keys' brief asked for 「要大、要热闹、要美（城市灯海/星河/音乐厅）」 and got fireworks, lanterns, a skyline: screensaver kitsch. Write materials and one motivated light, not adjectives.
 3. **Transform into natural matter rendered by shaders.** Paper → birds/sky, page → leaf. Man-made → fantasy set pieces built from primitives reads cheap.
 4. **Picture first, then fit the music.** Calendar's picture was approved, then music_fit found the offset. Per-note choreography written into the first brief makes the agent spend its effort on timing instead of the look; lock the look, then cut to the track.
+5. **Why the order was skipped although it was written.** Three things, all in the transcript: 「说实话都有十秒动态其实是不需要出图的」 (about the contact sheet) was generalised into "no separate frame stage"; 「咋这次又慢了」 was answered by merging frame and film; and the skill itself said "music before the direction frame" and SKILL.md said "audio first", so each later brief grew music constraints. Speed is solved by parallel directions; a user remark narrows one step, it never deletes one.
 
 ## Worked examples
 - `~/Desktop/vibecoding/p5-mood-art/samples/calendar/index.html` (direction frame Jack called 「特别好」): real cm-scale set, window light, page mesh morphing into leaves, true lunar dates ending on 霜降. Read it before any new art short; it is the current quality bar.
