@@ -51,7 +51,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 요구 사항: Node 18 이상, `numpy scipy matplotlib`이 설치된 Python 3, Chrome/Chromium(자동 감지되며 `CHROME=/path`로 지정할 수도 있습니다). 피사체 누끼에는 macOS 14 이상이 필요합니다. 나머지는 모두 `scripts/setup.sh`가 프로젝트별로 설치합니다.
@@ -63,7 +63,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-또는 `plugins/pro-motion/skills/pro-motion`을 `~/.codex/skills/`에 복사하세요. 이 스킬은 오픈 [Agent Skills](https://agentskills.io) 표준을 따르므로 Claude Code, Codex, 그리고 SKILL.md를 읽는 모든 에이전트에서 동작합니다.
+또는 `plugins/pro-motion/skills/*`을 `~/.codex/skills/`에 복사하세요. 이 스킬은 오픈 [Agent Skills](https://agentskills.io) 표준을 따르므로 Claude Code, Codex, 그리고 SKILL.md를 읽는 모든 에이전트에서 동작합니다.
 
 **기타 에이전트** (Cursor, Gemini CLI, GitHub Copilot 등 skills CLI가 지원하는 에이전트):
 

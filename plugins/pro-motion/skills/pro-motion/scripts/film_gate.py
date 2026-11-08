@@ -84,6 +84,10 @@ def gate(proj):
         if len(cited) < 2:
             fails.append((f"{os.path.relpath(pages[0], proj)} cites {len(cited)} technique-sheet entries (need ≥2; a style with no reference — 「我补」 — was rejected)",
                           "under each frame name the refs/technique-sheets.md entries it fuses (by their ### id) and what was taken from each"))
+    # 5 · tools picked before the build (references/tool-scout.md)
+    from tools_check import check as tools_check
+    for b in tools_check(proj):
+        fails.append((b, f"write docs/tools.md, then python3 {skill}/tools_check.py {proj}"))
     return fails
 
 

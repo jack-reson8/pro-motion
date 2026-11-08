@@ -51,7 +51,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 Yêu cầu: Node 18+, Python 3 với `numpy scipy matplotlib`, Chrome/Chromium (tự động phát hiện, hoặc đặt `CHROME=/path`). Tách chủ thể cần macOS 14+. Mọi thứ còn lại được `scripts/setup.sh` cài theo từng dự án.
@@ -63,7 +63,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-Hoặc sao chép `plugins/pro-motion/skills/pro-motion` vào `~/.codex/skills/`. Skill tuân theo chuẩn mở [Agent Skills](https://agentskills.io), nên chạy được trong Claude Code, Codex và mọi agent đọc được SKILL.md.
+Hoặc sao chép `plugins/pro-motion/skills/*` vào `~/.codex/skills/`. Skill tuân theo chuẩn mở [Agent Skills](https://agentskills.io), nên chạy được trong Claude Code, Codex và mọi agent đọc được SKILL.md.
 
 **Các agent khác** (Cursor, Gemini CLI, GitHub Copilot và các agent khác được skills CLI hỗ trợ):
 

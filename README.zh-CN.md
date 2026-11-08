@@ -25,7 +25,21 @@
 
 它是从一个真实项目里沉淀出来的方法。那个项目改了大约十轮，被否掉的原因包括"像 PPT""素材丑""字浮在画面上""我说的是风格化，不是波普"。**起作用的是方法，所以这个 skill 沉淀的就是方法。**
 
-## 它做什么
+## 五个 skill，一次安装
+
+Pro Motion 是一个合集。每个 skill 单独触发，共用一层工具：开工前选工具、不廉价底线、参考抽帧、音乐分析。
+
+| Skill | 做什么 | 顺序 |
+|---|---|---|
+| `pro-motion-mg` | 代码渲染的发布片、品牌片、TVC、讲解视频 | 音频先行 |
+| `pro-motion-web` | 官网、落地页、WebGL 首屏 | 喜欢的参考 → 拆层 → 技法表 → 风格帧 → 搭建 |
+| `pro-motion-p5` | p5.js / shader 艺术短片 | 画面先行，再配音乐 |
+| `pro-motion-aigc` | AI 生成电影、TVC、预告重制（Seedance、Kling、GPT Image） | 故事 → 镜头表 → 分镜 → 动态分镜 → 付费生成，每段有闸门 |
+| `pro-motion-3d` | Blender 产品片、乐高片、歌词 PV | 先测一帧 → 渲染 → 保颗粒收尾，桌面版加手机版 |
+
+每条路线都从同一步开始：写 `docs/tools.md`，每个需要列三个候选，用 `tools_check.py` 检查。
+
+## pro-motion-mg 的步骤
 
 | 步骤 | Claude 做的事 |
 |---|---|
@@ -56,7 +70,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 环境要求：
@@ -74,7 +88,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-也可以把 `plugins/pro-motion/skills/pro-motion` 复制到 `~/.codex/skills/`。Skill 遵循 [Agent Skills](https://agentskills.io) 开放标准，Claude Code、Codex 以及任何能读取 SKILL.md 的 agent 都能用。
+也可以把 `plugins/pro-motion/skills/*` 复制到 `~/.codex/skills/`。Skill 遵循 [Agent Skills](https://agentskills.io) 开放标准，Claude Code、Codex 以及任何能读取 SKILL.md 的 agent 都能用。
 
 **其他 agent**（Cursor、Gemini CLI、GitHub Copilot 等 skills CLI 支持的 agent）：
 
@@ -97,27 +111,16 @@ Claude 会按 skill 的流程走：分析音乐，用联系表做调研，给你
 ## 目录结构
 
 ```
-plugins/pro-motion/skills/pro-motion/
-├── SKILL.md                    # 方法本身（给 Claude 读）
-├── scripts/
-│   ├── setup.sh                # 一条命令初始化项目
-│   ├── analyze_music.py        # 速度、网格、重音、频谱图
-│   ├── audio_post.py           # 卡拍音效、结巴、循环、响度
-│   ├── render-fast.js          # 并行渲染、静帧模式、音频合成
-│   ├── contact_sheet.sh        # 指定秒数的帧 → 一张图
-│   ├── ref_frames.sh           # 参考视频 → 24 帧联系表（yt-dlp）
-│   ├── cutout.swift            # 人像抠图（macOS Vision）
-│   └── faces.swift             # 人脸框（macOS Vision）
-├── assets/template/            # campaign.md · audio-plan.md · film.html · film.js（可运行的演示）· motion-lib.js · fx-demo.html · OFL 字体
-└── references/
-    ├── unconventional-marketing.md  # 12 种非常规营销杠杆 → 步骤 → 案例 → 怎么用
-    ├── campaign-cases.md       # 传播过的发布玩法
-    ├── audio-first.md          # 传播机制、音频方案、生成器提示词
-    ├── vfx-techniques.md       # 转场、节奏、AE / Blender / 风格化手法：来源 · 参数 · 库调用
-    ├── sourcing.md             # 怎么找参考、怎么读参考
-    ├── research-notes.md       # 技法卡范例
-    ├── aesthetic-checklist.md  # 叙事 · 动效 · 字体 · 质感 · 多语言 · 交付
-    └── lessons.md              # 已经踩过的 bug 和审美坑
+plugins/pro-motion/skills/
+├── pro-motion-mg/     SKILL.md                      # MG films, audio first
+├── pro-motion-web/    SKILL.md, references/web-craft.md, web-kb/, scripts/web_*.js|py, assets/web-hero/
+├── pro-motion-p5/     SKILL.md, references/digital-art-short.md
+├── pro-motion-aigc/   SKILL.md, references/film-system.md · cg-film-look.md · style-prompts.md, scripts/shot_compiler.py · ai_film_gate.py · light_check.py
+├── pro-motion-3d/     SKILL.md, references/blender-recipes.md · pitfalls.md, scripts/finish.sh
+└── pro-motion/        shared core (every skill links to it as core/)
+    ├── scripts/       tools_check.py · premium_check.py · ship_check.py · film_gate.py · refs_gate.py · setup.sh · analyze_music.py · music_events.py · render-fast.js · ref_frames.sh · cutout.swift …
+    ├── assets/template/
+    └── references/    tool-scout.md · aesthetic-checklist.md · audio-first.md · vfx-techniques.md · sourcing.md · voice-casting.md · creative-process.md · brand-system.md · unconventional-marketing.md · campaign-cases.md · lessons.md
 ```
 
 ## 核心原则

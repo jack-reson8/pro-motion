@@ -51,7 +51,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 ज़रूरतें: Node 18+, `numpy scipy matplotlib` के साथ Python 3, Chrome/Chromium (अपने-आप पता लग जाता है, या `CHROME=/path` दें)। सब्जेक्ट कटआउट के लिए macOS 14+ चाहिए। बाकी सब कुछ `scripts/setup.sh` हर प्रोजेक्ट में इंस्टॉल कर देता है।
@@ -63,7 +63,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-या `plugins/pro-motion/skills/pro-motion` को `~/.codex/skills/` में कॉपी करें। यह स्किल खुले [Agent Skills](https://agentskills.io) मानक का पालन करती है, इसलिए Claude Code, Codex और SKILL.md पढ़ने वाले किसी भी एजेंट में चलती है।
+या `plugins/pro-motion/skills/*` को `~/.codex/skills/` में कॉपी करें। यह स्किल खुले [Agent Skills](https://agentskills.io) मानक का पालन करती है, इसलिए Claude Code, Codex और SKILL.md पढ़ने वाले किसी भी एजेंट में चलती है।
 
 **अन्य एजेंट** (Cursor, Gemini CLI, GitHub Copilot और skills CLI द्वारा समर्थित अन्य एजेंट):
 

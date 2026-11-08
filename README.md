@@ -21,7 +21,21 @@ Most "AI video" today is either a template (3D phone + App Store badge) or a gen
 
 It is the method distilled from a real project that went through ~10 rounds of "this looks like a PowerPoint", "the material is ugly", "the text floats on top", "I said stylized, not pop art" — until the cuts were accepted. **The method made the difference, so the method is what this skill encodes.**
 
-## What it does
+## Five skills, one install
+
+Pro Motion is a collection. Each skill triggers on its own; they share one core of tools (tool scouting, the never-cheap floor, reference contact sheets, music analysis).
+
+| Skill | Makes | Order |
+|---|---|---|
+| `pro-motion-mg` | launch, brand and TVC films, explainers, rendered in code | audio first |
+| `pro-motion-web` | official sites, landing pages, WebGL heroes | liked reference → layer dump → technique sheet → style frame → build |
+| `pro-motion-p5` | p5.js / shader art shorts | picture first, music fitted after |
+| `pro-motion-aigc` | AI generated films, TVCs, trailer remakes (Seedance, Kling, GPT Image) | story → shot list → board → animatic → paid generation, with stage gates |
+| `pro-motion-3d` | Blender / Cycles product films, LEGO films, lyric PVs | one-frame speed test → render → grain-safe finish, desktop + phone |
+
+Every route starts the same way: a `docs/tools.md` with three candidates per need, checked by `tools_check.py`.
+
+## pro-motion-mg, step by step
 
 | Step | What Claude does |
 |---|---|
@@ -52,7 +66,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 Requirements: Node 18+, Python 3 with `numpy scipy matplotlib`, Chrome/Chromium (auto-detected, or `CHROME=/path`). Subject cutouts need macOS 14+. Everything else is installed per project by `scripts/setup.sh`.
@@ -64,7 +78,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-Or copy `plugins/pro-motion/skills/pro-motion` into `~/.codex/skills/`. The skill follows the open [Agent Skills](https://agentskills.io) standard, so it works in Claude Code, Codex and any agent that reads SKILL.md.
+Or copy `plugins/pro-motion/skills/*` into `~/.codex/skills/`. The skill follows the open [Agent Skills](https://agentskills.io) standard, so it works in Claude Code, Codex and any agent that reads SKILL.md.
 
 **Other agents** (Cursor, Gemini CLI, GitHub Copilot and other agents supported by the skills CLI):
 
@@ -87,27 +101,16 @@ Claude follows the skill: analyses the music, researches with contact sheets, sh
 ## What's inside
 
 ```
-plugins/pro-motion/skills/pro-motion/
-├── SKILL.md                    # the method (read by Claude)
-├── scripts/
-│   ├── setup.sh                # one-command project setup
-│   ├── analyze_music.py        # tempo, grid, onsets, spectrogram
-│   ├── audio_post.py           # exact-beat SFX, stutter, loop, loudness
-│   ├── render-fast.js          # parallel render, stills mode, audio mux
-│   ├── contact_sheet.sh        # frames at given seconds → one image
-│   ├── ref_frames.sh           # reference video → 24-frame sheet (yt-dlp)
-│   ├── cutout.swift            # subject mask (macOS Vision)
-│   └── faces.swift             # face boxes (macOS Vision)
-├── assets/template/            # campaign.md · audio-plan.md · film.html · film.js (runnable demo) · motion-lib.js · fx-demo.html · OFL fonts
-└── references/
-    ├── unconventional-marketing.md  # 12 stunt levers → steps → cases → how to apply
-    ├── campaign-cases.md       # launch mechanics that travelled
-    ├── audio-first.md          # campaign brain, audio plan, generator prompts
-    ├── vfx-techniques.md       # transitions, rhythm, AE / Blender / stylised looks: source · params · lib call
-    ├── sourcing.md             # how to find and read references
-    ├── research-notes.md       # worked technique sheets
-    ├── aesthetic-checklist.md  # story · motion · type · material · languages · delivery
-    └── lessons.md              # bugs and taste mistakes already paid for
+plugins/pro-motion/skills/
+├── pro-motion-mg/     SKILL.md                      # MG films, audio first
+├── pro-motion-web/    SKILL.md, references/web-craft.md, web-kb/, scripts/web_*.js|py, assets/web-hero/
+├── pro-motion-p5/     SKILL.md, references/digital-art-short.md
+├── pro-motion-aigc/   SKILL.md, references/film-system.md · cg-film-look.md · style-prompts.md, scripts/shot_compiler.py · ai_film_gate.py · light_check.py
+├── pro-motion-3d/     SKILL.md, references/blender-recipes.md · pitfalls.md, scripts/finish.sh
+└── pro-motion/        shared core (every skill links to it as core/)
+    ├── scripts/       tools_check.py · premium_check.py · ship_check.py · film_gate.py · refs_gate.py · setup.sh · analyze_music.py · music_events.py · render-fast.js · ref_frames.sh · cutout.swift …
+    ├── assets/template/
+    └── references/    tool-scout.md · aesthetic-checklist.md · audio-first.md · vfx-techniques.md · sourcing.md · voice-casting.md · creative-process.md · brand-system.md · unconventional-marketing.md · campaign-cases.md · lessons.md
 ```
 
 ## Principles (the short version)

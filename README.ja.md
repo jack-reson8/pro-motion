@@ -51,7 +51,7 @@ claude plugin install pro-motion@pro-motion
 
 ```bash
 git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/pro-motion ~/.claude/skills/
+cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
 必要環境:Node 18 以上、`numpy scipy matplotlib` を入れた Python 3、Chrome/Chromium(自動検出。`CHROME=/path` で指定も可)。被写体の切り抜きには macOS 14 以上が必要です。それ以外はすべて `scripts/setup.sh` がプロジェクトごとにインストールします。
@@ -63,7 +63,7 @@ codex plugin marketplace add jack-reson8/pro-motion
 codex plugin add pro-motion@pro-motion
 ```
 
-または `plugins/pro-motion/skills/pro-motion` を `~/.codex/skills/` にコピーしてください。このスキルはオープンな [Agent Skills](https://agentskills.io) 標準に準拠しているため、Claude Code、Codex、SKILL.md を読めるあらゆるエージェントで動作します。
+または `plugins/pro-motion/skills/*` を `~/.codex/skills/` にコピーしてください。このスキルはオープンな [Agent Skills](https://agentskills.io) 標準に準拠しているため、Claude Code、Codex、SKILL.md を読めるあらゆるエージェントで動作します。
 
 **その他のエージェント** (Cursor、Gemini CLI、GitHub Copilot など、skills CLI がサポートするエージェント):
 
