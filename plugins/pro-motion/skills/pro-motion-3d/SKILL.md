@@ -59,3 +59,8 @@ Pro Motion 合集里的真实 3D 路线：不用生成式模型，光、材质�
 - 按时间点改，只重渲受影响的镜头。
 - 嫌“廉价”“假”：先查光（HDRI、反光板、死黑）和模型细节，再查后期。
 - 每条认可或否定，写进 `core/references/lessons.md` 和 `references/pitfalls.md`。
+
+
+## Hard Enforcement (PreToolUse Hook + Independent Critic)
+- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Enforced on `PreToolUse`; blocks deliverable writes/commits when `film_gate.py` or `docs/critic-review.md` (`VERDICT: PASS`) is missing (exit 2).
+- **Independent Critic Subagent**: Before delivering any 3D still or shot, pass ONLY reference frames + our render + `core/references/aesthetic-checklist.md` to a fresh Critic subagent (no build history). Record ≥3 lighting/material/craft gaps + `VERDICT: PASS/FAIL` in `docs/critic-review.md`.

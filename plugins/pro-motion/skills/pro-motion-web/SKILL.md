@@ -27,3 +27,8 @@ Every style frame and the shipped page pass the Premium floor (`core/references/
 - `references/web-craft.md` (W0–W5 order and recipes), `references/web-kb/` (award mechanisms knowledge base).
 - `scripts/web_layers.js` (decode a reference site's layers), `scripts/web_scroll.js` (scroll contact sheet + video of any page), `scripts/web_gate.py` (order gate), `scripts/award_verify.py` (checks every awwwards.com/sites link and records its awards).
 - `assets/web-hero/` — the accepted tutti.pics engine: WebGL type wall, i18n build, share cards, waitlist on Pages + D1.
+
+
+## Hard Enforcement (PreToolUse Hook + Independent Critic)
+- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Wired into `PreToolUse` (`Write|Edit|MultiEdit|Bash`). Writing site deliverables before `web_gate.py` passes, or running `wrangler deploy` / `git commit` before `web_gate.py --ship` + `critic-review.md` pass, is **physically blocked (exit 2)**. Do not try to bypass.
+- **Independent Critic Subagent (Evaluator-Optimizer)**: Before showing any style frame or site to the user, dispatch a fresh Critic subagent with **zero builder history** — pass ONLY: (1) reference screenshot(s), (2) our rendered screenshot(s), (3) `core/references/aesthetic-checklist.md`. Write its brutal verdict to `docs/site/critic-review.md` with ≥3 concrete gaps and `VERDICT: PASS` or `VERDICT: FAIL`. On `FAIL`, fix and re-critique until `PASS`.

@@ -130,3 +130,8 @@ python3 <this skill's base directory>/scripts/ai_film_gate.py <项目> --stage s
 
 ## 交付时必须说的
 第一版就给，有瑕疵也给。同时列：看到的问题、花了多少次生成、哪些镜头连不上、下一版要改什么。不要反复打磨后才让用户看。
+
+
+## Hard Enforcement (PreToolUse Hook + Independent Critic)
+- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Enforced on `PreToolUse`; blocks shipping/commits when `ai_film_gate.py` or `docs/critic-review.md` (`VERDICT: PASS`) is missing (exit 2).
+- **Independent Critic Subagent**: Before final delivery, pass ONLY reference frames + generated frames + `core/references/aesthetic-checklist.md` to a fresh Critic subagent (no generation chat history) and log ≥3 continuity/lighting gaps + `VERDICT: PASS/FAIL` in `docs/critic-review.md`.

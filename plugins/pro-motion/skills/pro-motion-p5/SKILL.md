@@ -18,3 +18,8 @@ Shared files are in `core/`. When `references/digital-art-short.md` names `art-b
 5. Music after the look is approved (`core/scripts/music_fit.py`), real recordings per event, the creator's BGM at 1:1.
 6. `python3 <this skill's base directory>/core/scripts/ship_check.py <film> --cuts … --music … --sfx … --hits` must print ✓ before every delivery; it includes the Premium floor.
 7. Iterate by timestamp; taste feedback (「土」「廉价」) goes back to step 3, not to patching. Log it in `core/references/lessons.md`.
+
+
+## Hard Enforcement (PreToolUse Hook + Independent Critic)
+- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Enforced on `PreToolUse`; blocks shipping/commits when `film_gate.py` or `docs/critic-review.md` (`VERDICT: PASS`) is missing (exit 2).
+- **Independent Critic Subagent**: Before showing direction frames or final shorts, dispatch a fresh Critic subagent (no builder history — only ref frames + our render + `core/references/aesthetic-checklist.md`) and write ≥3 gaps + `VERDICT: PASS/FAIL` to `docs/critic-review.md`.
