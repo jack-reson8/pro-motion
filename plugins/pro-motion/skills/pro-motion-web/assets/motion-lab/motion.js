@@ -41,7 +41,7 @@ function motionKit() {
           radius * Math.sin(theta) * Math.sin(tilt),
           (Math.floor(i / col) - (rows - 1) / 2) * fit * 1.34,
         ) -
-        arc * r * 0.32,
+        arc * r * (i < col ? 0.09 : 0.32),
       z:
         path(
           r * 0.54 * Math.sin(2 * seed),
@@ -99,6 +99,45 @@ function motionKit() {
     const sat = 1 - ease(p, 0.04, 0.26) + ease(p, 0.75, 0.99);
     return { x, y, t, sat, seed };
   }
-  return { pose, rank, ink, seam, ease, clamp, particle };
+
+  // The score drives both the synthesizer and the radial engraving.
+  const score = [220, 329.63, 440, 392, 293.66, 329.63, 246.94, 220],
+    beat = 0.35;
+  function amplitude(u) {
+    const local = (u * score.length) % 1;
+    return (
+      Math.min(1, local * 12) *
+      Math.exp(-3.3 * local) *
+      (1 - ease(local, 0.8, 1))
+    );
+  }
+  function groove(u, p, w, h) {
+    const k = ease(p, 0.08, 0.84),
+      radius = Math.min(w, h) * 0.41;
+    const angle = tau * (u * 5.5 - 0.25);
+    const v = amplitude(u) * (0.65 + 0.35 * Math.sin(1679 * u));
+    const r = radius * (0.96 - 0.64 * u);
+    const width = (1 - k) * 0.25 * Math.min(w, h) + k * radius * 0.052;
+    return {
+      x: w / 2 + mix((u - 0.5) * w * 0.86, r * Math.cos(angle), k),
+      y: h / 2 + k * r * Math.sin(angle),
+      dx: Math.cos(angle) * k * width * v,
+      dy: mix(1, Math.sin(angle), k) * width * v,
+      note: Math.min(score.length - 1, Math.floor(u * score.length)),
+    };
+  }
+  return {
+    pose,
+    rank,
+    ink,
+    seam,
+    ease,
+    clamp,
+    particle,
+    score,
+    beat,
+    amplitude,
+    groove,
+  };
 }
 if (typeof module !== "undefined") module.exports = motionKit();

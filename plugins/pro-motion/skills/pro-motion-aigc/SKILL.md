@@ -23,6 +23,9 @@ python3 <this skill's base directory>/scripts/ai_film_gate.py <项目> --stage s
 **用户说“快点”“直接出”时：** 每一段做快，闸门一个都不省。最快的路是马上把缺的文件补齐，而不是跳过分镜和点头。
 
 ## 阶段
+
+生成下一镜之前，把上一镜通过的尾帧作为状态依据。沿用主体、道具所在手和视线；只改变本镜需要变化的属性。先检查一对帧，再生成整段。 多镜头项目参见[连续性检查](core/references/continuity.md)，已标注状态时可运行 `python3 core/scripts/continuity.py shots.json`。
+
 ### 0 工具 `docs/tools.md`
 开工前先选工具，读 `core/references/tool-scout.md`：出图、视频、配音、补帧、剪辑合成，每个需要至少 3 个候选，写明单价和限制（档位按用户说的）。`--stage board` 会检查它。
 

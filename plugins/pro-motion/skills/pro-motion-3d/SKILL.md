@@ -23,6 +23,9 @@ Pro Motion 合集里的真实 3D 路线：不用生成式模型，光、材质�
 - 读 `<this skill's base directory>/../pro-motion-mg/SKILL.md` 第 2–5 步照做：音乐分析，用 `music_events.py` 取起音，参考抽真帧，3 个风格帧，再写镜头表。`core/scripts/film_gate.py` 打印 ✓ 才渲成片。
 
 ## 2 · 资产
+
+在灰模中固定一个接触点，分别只动镜头、只动物体。检查正反打前后运动方向、影子和受力位置，避免用运镜掩盖滑步。 多镜头项目参见[连续性检查](core/references/continuity.md)，已标注状态时可运行 `python3 core/scripts/continuity.py shots.json`。
+
 - 官方模型优先：LDraw OMR（`library.ldraw.org/omr`），1 stud = 1 Blender unit。
 - 产品要重建到看得出细节：倒角、屏幕黑边、开孔、按键、接口，再加只出现在反射里的反光板。用户看早期手机：“模型怪怪的光影也不够好”。
 - 用 HDRI（Poly Haven）给玻璃和金属可反射的东西。

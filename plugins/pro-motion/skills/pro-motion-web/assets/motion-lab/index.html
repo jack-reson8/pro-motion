@@ -163,6 +163,48 @@
         position: relative;
       }
     }
+
+    #listen {
+      position: absolute;
+      left: 50%;
+      bottom: 4%;
+      transform: translateX(-50%);
+      background: #191918;
+      color: #f9e9ca;
+      padding: 8px 17px;
+      border: 1px solid;
+      white-space: nowrap;
+      border-radius: 40px;
+    }
+    @media (min-aspect-ratio: 1/1) {
+      #listen {
+        left: 14px;
+        transform: none;
+      }
+    }
+    @media (max-width: 700px) {
+      nav button {
+        font-size: 12px;
+        padding-inline: 0;
+      }
+      nav {
+        gap: 0;
+      }
+      section {
+        gap: 6px;
+      }
+    }
+    @media (max-width: 374px) {
+      nav button {
+        font-size: 11px;
+      }
+    }
+    @media (max-height: 500px) {
+      #listen {
+        left: 8px;
+        transform: none;
+      }
+    }
   </style>
   <main>
     <article>
@@ -170,12 +212,13 @@
         <strong>PRO MOTION / STUDIES</strong>
         <nav aria-label="实验">
           <button>01　离环</button><button>02　网点</button
-          ><button>03　切镜</button><button>04　解构</button>
+          ><button>03　切镜</button><button>04　解构</button
+          ><button>05　刻音</button>
         </nav>
       </header>
       <div id="stage" aria-hidden="true">
         <div id="space"></div>
-        <canvas></canvas>
+        <canvas></canvas><button id="listen" hidden>▶ 试听</button>
       </div>
       <footer>
         <section>
@@ -195,7 +238,18 @@
   </main>
   <script src="motion.js"></script>
   <script>
-    const { pose, ink, seam, particle, clamp } = motionKit();
+    const {
+      pose,
+      ink,
+      seam,
+      particle,
+      clamp,
+      score,
+      beat,
+      amplitude,
+      groove,
+      ease,
+    } = motionKit();
     const $ = (s) => document.querySelector(s),
       stage = $("#stage"),
       space = $("#space"),
@@ -210,10 +264,13 @@
       "网点控制覆盖率。停在 50% 看边缘，反向拖动时每个点按原顺序熄灭。",
       "遮罩最厚时切换字形。在 49% 和 51% 间来回拖动，观察底图有没有提前跳变。",
       "网格先失去颜色，再松开、迁移，最后重新着色。随机偏移只取决于粒子编号。",
+      "试听八个音符，拖动进度把声波刻成唱片。橙色标记始终对应第三个音。",
     ];
     const pool = Array.from({ length: 24 }, (_, i) => {
       const tile = document.createElement("i");
-      tile.textContent = String(i + 1).padStart(2, "0");
+      const face = document.createElement("span");
+      face.textContent = String(i + 1).padStart(2, "0");
+      tile.append(face);
       tile.style.background =
         i === 2
           ? "#ff542a"
@@ -223,7 +280,73 @@
     });
     let mode = 0,
       p = 0.45;
-    function draw() {
+
+    const listen = $("#listen");
+    let audio,
+      playing = null,
+      raf;
+    function stop() {
+      if (playing) {
+        playing.onended = null;
+        playing.stop();
+        playing = null;
+      }
+      cancelAnimationFrame(raf);
+      listen.textContent = "▶ 试听";
+    }
+    listen.onclick = async () => {
+      if (playing) {
+        stop();
+        draw();
+        return;
+      }
+      try {
+        audio ??= new AudioContext();
+        await audio.resume();
+        if (mode !== 4 || playing) return;
+        const rate = audio.sampleRate,
+          duration = score.length * beat;
+        const buffer = audio.createBuffer(1, Math.round(rate * duration), rate);
+        const samples = buffer.getChannelData(0);
+        for (let j = 0; j < samples.length; j++) {
+          const t = j / rate;
+          samples[j] =
+            0.23 *
+            amplitude(t / duration) *
+            Math.sin(Math.PI * 2 * score[Math.floor(t / beat)] * (t % beat));
+        }
+        playing = audio.createBufferSource();
+        playing.buffer = buffer;
+        playing.connect(audio.destination);
+        playing.onended = () => {
+          playing = null;
+          stop();
+          draw();
+        };
+        playing.start();
+        listen.textContent = "Ⅱ 停止";
+        const start = audio.currentTime;
+        function tick() {
+          if (!playing) return;
+          draw((audio.currentTime - start) / duration);
+          raf = requestAnimationFrame(tick);
+        }
+        tick();
+      } catch {
+        stop();
+        listen.textContent = "音频不可用";
+      }
+    };
+    addEventListener("pagehide", stop);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stop();
+        draw();
+      }
+    });
+    function draw(head) {
+      if (typeof head !== "number" || reduced.matches) head = -1;
+      listen.hidden = mode !== 4;
       const w = stage.clientWidth,
         h = stage.clientHeight;
       if (!w || !h) return;
@@ -239,6 +362,8 @@
           el.hidden = i >= n;
           if (el.hidden) return;
           const a = pose(i, n, p, w, h, toggle.checked);
+          el.firstChild.style.transform =
+            Math.cos(a.ry) < 0 ? "scaleX(-1)" : "none";
           el.style.width = a.width + "px";
           el.style.fontSize = a.width * 0.69 + "px";
           el.style.transform =
@@ -278,7 +403,48 @@
         ctx.fillStyle = c;
         ctx.fillText(s, x, h * 0.54);
       }
-      if (mode === 1) {
+      if (mode === 4) {
+        fill("#ede3ce");
+        const m = Math.min(w, h);
+        function disk(x, y, r, color) {
+          ctx.fillStyle = color;
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const reveal = ease(p, 0.76, 0.97);
+        disk(w / 2, h / 2, m * 0.431 * reveal, "#1a2525");
+        disk(w / 2, h / 2, m * 0.106 * reveal, "#f64c26");
+        disk(w / 2, h / 2, m * 0.012 * reveal, "#ede3ce");
+        const n = Math.max(900, Math.round(m * 3));
+        ctx.lineWidth = Math.max(1.4, m * 0.0032);
+
+        for (let j = 0; j < n; j++) {
+          const u = j / n,
+            a = groove(u, p, w, h);
+          ctx.strokeStyle =
+            Math.abs(head - u) < 0.024
+              ? "#52bc9d"
+              : a.note === 2
+                ? "#ff5026"
+                : Math.hypot(a.x - w / 2, a.y - h / 2) < m * 0.431 * reveal
+                  ? "#eee4cb"
+                  : "#17282a";
+          ctx.beginPath();
+          ctx.moveTo(a.x - a.dx, a.y - a.dy);
+          ctx.lineTo(a.x + a.dx + 1, a.y + a.dy + 1);
+          ctx.stroke();
+        }
+        if (head >= 0) {
+          const a = groove(clamp(head), p, w, h);
+          disk(a.x, a.y, m * 0.013, "#52bc9d");
+        }
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.fillStyle = "#1a2525";
+        ctx.font = "bold " + Math.max(11, m * 0.025) + "px monospace";
+        ctx.fillText("A / 08    02.80 s", 14, 14);
+      } else if (mode === 1) {
         fill("#eae6da");
         type("INK", w / 2, "#1d1d20");
         ctx.fillStyle = "#ff542a";
@@ -314,11 +480,15 @@
     }
     function seek(v) {
       p = clamp(v);
-      if (!reduced.matches)
+      if (!reduced.matches) {
         scrollTo(0, p * (document.documentElement.scrollHeight - innerHeight));
+        sync();
+        return;
+      }
       draw();
     }
     function select(i) {
+      stop();
       mode = i;
       tabs.forEach((b, j) => b.setAttribute("aria-pressed", i === j));
       $("p").textContent = notes[i];
@@ -335,6 +505,7 @@
           scrollY /
             Math.max(1, document.documentElement.scrollHeight - innerHeight),
         );
+      p = Math.round(p * 1000) / 1000;
       draw();
     }
     addEventListener("scroll", sync, { passive: true });

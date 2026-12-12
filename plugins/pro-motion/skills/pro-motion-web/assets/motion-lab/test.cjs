@@ -65,3 +65,17 @@ for (let i = 0; i < 2304; i++) {
   }
 }
 console.log("PASS 2304 particles, channel separation and seek");
+const { score, amplitude, groove, beat } = require("./motion.js");
+assert.equal(score.length * beat, 2.8);
+for (let i = 0; i < score.length; i++) {
+  assert.equal(amplitude(i / score.length), 0);
+  for (let j = 0; j <= 100; j++) {
+    const p = j / 100,
+      u = (i + 0.3) / score.length,
+      a = groove(u, p, 390, 570);
+    assert.equal(a.note, i);
+    assert(a.x >= 0 && a.x <= 390 && a.y >= 0 && a.y <= 570);
+    assert.deepEqual(a, groove(u, p, 390, 570));
+  }
+}
+console.log("PASS invariant notes, envelopes and groove positions");

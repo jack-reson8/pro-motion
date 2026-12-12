@@ -105,6 +105,9 @@ Run `core/references/aesthetic-checklist.md` against the shot map before coding 
 
 ## 6 · Build
 
+At each cut, carry one silhouette or action through the audio accent. Scrub the three frames around the cut muted. If the product change becomes unclear, repair the action before adding another hit. For multi-shot work see [continuity](core/references/continuity.md) and optionally run `python3 core/scripts/continuity.py shots.json` on annotated shots.
+
+
 - Start from `film.js` (scene table + `render(t)`), `motion-lib.js` (primitives — read its header index: beat, layers, particles, light, transitions, glitch, time fx, generative, stylised) and `film.html`. Post-processing effects take a `layer(name, draw)`; transitions take `(drawA, drawB, p)`.
 - `render(t)` must be **pure and deterministic**: no `Math.random` at draw time (use `rand(seed)` / `hash`), no state between frames — frames are rendered by parallel tabs.
 - Material: real, current, licence-safe photos (the user's own > Lorem Picsum / Unsplash licence) or pure drawn graphics. Half-body > big faces. Blank space beats an ugly asset. Cutouts / face boxes: `swift tools/cutout.swift in.jpg mask.png`, `swift tools/faces.swift *.jpg > faces.json` (normalized — convert to pixels explicitly).

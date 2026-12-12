@@ -10,6 +10,9 @@ Part of the Pro Motion collection. Ads and launch films are `pro-motion-mg` (aud
 Shared files are in `core/`. When `references/digital-art-short.md` names `art-brief.md`, `creative-process.md`, `lessons.md`, `music_fit.py`, `music_events.py` or `ship_check.py`, they are at `core/assets/template/`, `core/references/` and `core/scripts/`.
 
 ## Steps
+
+先为材料定一条变化规律。按对象 ID 派生种子，用乱序取帧检验确定性。循环作品还要看接缝两边的速度方向。 多镜头项目参见[连续性检查](core/references/continuity.md)，已标注状态时可运行 `python3 core/scripts/continuity.py shots.json`。
+
 0. **Tools first:** write `docs/tools.md` from `core/references/tool-scout.md` (p5 or raw WebGL, capture, real SFX sources, music fit, encoder), ≥3 candidates per need; `python3 <this skill's base directory>/core/scripts/tools_check.py <project>` must print ✓.
 1. Read `references/digital-art-short.md` and follow its **§0 order**. Write `docs/scene.md` (共性 / 个性 of the named creators) before any idea.
 2. The idea must pass its gate: an everyday symbol transforms itself by its own material into what it secretly means. Natural matter is a shader; one set; reads without a person on screen.
