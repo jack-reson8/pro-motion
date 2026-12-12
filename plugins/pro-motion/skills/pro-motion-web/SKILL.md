@@ -5,6 +5,8 @@ description: "Pro Motion · Web: build stylized websites, landing pages, officia
 
 # Pro Motion · Web — a website is a film that waits for a finger
 
+For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
+
 Part of the Pro Motion collection (films: `pro-motion-mg`; AI films: `pro-motion-aigc`; 3D: `pro-motion-3d`; art shorts: `pro-motion-p5`). Shared tools are in `core/` (`core/scripts/premium_check.py`, `core/references/aesthetic-checklist.md`, `core/references/brand-system.md`).
 
 ## Choose the task
@@ -30,11 +32,11 @@ Read [the index](references/web-kb/README.md) first. Route by visitor action. Re
 Do **not** start from a page layout. Chosen story → relevant references → `scripts/web_layers.js` layer dump → technique sheet committed **before** site code → `Register:` + style frame beside the reference → build from the selected prototype → verify like a phone.
 - `python3 <this skill's base directory>/scripts/web_gate.py <project>` must print ✓ before the first site commit, and `--ship` before the user sees anything.
 - Every new scroll / transition / camera mechanism starts from ≥3 Awwwards winners logged in `award-mechanisms.md` with measured timing (web-craft W1c).
-- Classify references by navigation and purpose. Prefer authorized repos. Otherwise use public frontend code and recordings. Verify the actual award and edition. Run `python3 scripts/award_proof.py <project>/docs/site/award-mechanisms.md --minimum 6` for W1c, then manually match domains, mechanisms and timings. HM, nominees and unrated technical studies stay in separate notes. Keep offline HTML snapshots by slug for repeat checks with `--archive DIR`. If a page is unavailable, mark it unverified.
+- Classify references by navigation and purpose. Prefer authorized repos. Otherwise use public frontend code and recordings. Verify the actual award and edition. Run `python3 scripts/award_proof.py <project>/docs/site/award-mechanisms.md --minimum 6 --save` for W1c. Keep the generated award-mechanisms.proof.json with the table. Refresh after edits, then manually match domains, mechanisms and timings. HM, nominees and unrated technical studies stay in separate notes. Keep offline HTML snapshots by slug for repeat checks with `--archive DIR`. If a page is unavailable, mark it unverified.
 - Why: skipping this order produced "完全不是一个事情, web 感太重" (2026-10-24); following it produced "这回真的很好".
 
 ## 3 · Floor and delivery
-Every style frame and the shipped page pass the Premium floor (`core/references/aesthetic-checklist.md`, `core/scripts/premium_check.py`). Record rejections and acceptances in `core/references/lessons.md`. After editing `references/web-craft.md`, run its sync line to pro-launch.
+Every style frame and the shipped page pass the Premium floor (`core/references/aesthetic-checklist.md`, `core/scripts/premium_check.py`). Record rejections and acceptances in `core/references/lessons.md`. Sync to a separate launch project only when that project is in scope.
 
 ## Files
 - `references/web-craft.md` (W0–W5 order and recipes), `references/web-kb/` (award mechanisms knowledge base).
@@ -42,6 +44,6 @@ Every style frame and the shipped page pass the Premium floor (`core/references/
 - `assets/web-hero/` — the accepted tutti.pics engine: WebGL type wall, i18n build, share cards, waitlist on Pages + D1.
 
 
-## Hard Enforcement (PreToolUse Hook + Independent Critic)
-- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Wired into `PreToolUse` (`Write|Edit|MultiEdit|Bash`). Writing site deliverables before `web_gate.py` passes, or running `wrangler deploy` / `git commit` before `web_gate.py --ship` + `critic-review.md` pass, is **physically blocked (exit 2)**. Do not try to bypass.
+## Production review
+The packaged Claude hook runs only when enabled by the host. Use the route checks directly on other hosts. For a production review, attach evidence and put the final verdict on its own line. Missing evidence stays pending. Code-only maintenance and research use the checks for their actual scope.
 - **Independent Critic Subagent (Evaluator-Optimizer)**: Before showing any style frame or site to the user, dispatch a fresh Critic subagent with **zero builder history** — pass ONLY: (1) reference screenshot(s), (2) our rendered screenshot(s), (3) `core/references/aesthetic-checklist.md`. Write its brutal verdict to `docs/site/critic-review.md` with ≥3 concrete gaps and `VERDICT: PASS` or `VERDICT: FAIL`. On `FAIL`, fix and re-critique until `PASS`.

@@ -74,6 +74,13 @@ def compile_shot(s, look, characters):
     if miss:
         raise ValueError(f"镜头 {s.get('id')} 缺：{', '.join(miss)}")
     c, l = s['camera'], s['light']
+    for key in ("focal", "stop", "distance_m"):
+        if type(c.get(key)) not in (float, int) or not math.isfinite(c[key]) or c[key] <= 0:
+            raise ValueError(f"Invalid camera.{key}")
+    if c["distance_m"] <= c["focal"] / 1000:
+        raise ValueError("Subject must lie beyond the focal length")
+    if s["size"] not in SIZES or look not in LOOKS:
+        raise ValueError(f"Unknown size or look: {s['size']}, {look}")
     depth, focus_word = dof(c)
     fg = s.get('foreground')
     empty = 'cast' in s and not s['cast']  # no characters: no skin words, and the identity line says environment
@@ -92,6 +99,9 @@ def compile_shot(s, look, characters):
     neg = 'No neon, no rim light glow, no flare, no text, no logos.' if look in ('cg', 'minifig') else 'No text, no logos.'
     if 'flare' in s.get('restore', '').lower():  # the source shot has a flare: don't ban it
         neg = neg.replace(' no flare,', '')
+    if empty:
+        light = light.replace("the face sits", "the subject sits")
+        lens = lens.replace("Not looking at camera.", "").replace(focus_word, "focus on the specified detail")
     still = f"{base}\n{light}\n{lens} {neg}"
     motion = (f"Hold the look of the reference image. One camera move: {c.get('move', 'static')}.\n"
               f"Starts: {s['start']}\nEnds: {s['end']}\nHero: {s['hero']}\nOthers: {s['others']}\nWorld: {s['world']}\n"
@@ -106,16 +116,27 @@ def main():
     ap.add_argument('--id')
     ap.add_argument('--out')
     a = ap.parse_args()
-    data = json.load(open(a.spec, encoding='utf8'))
+    try:
+        with open(a.spec, encoding="utf8") as f:
+            data = json.load(f)
+    except (ValueError, OSError) as exc:
+        sys.exit(str(exc))
+    if not isinstance(data, dict) or not isinstance(data.get("shots"), list) or not data["shots"]:
+        sys.exit("Expected a nonempty shots array")
+    ids = [str(s.get("id", "")).strip() for s in data["shots"] if isinstance(s, dict)]
+    if len(set(ids)) != len(data["shots"]) or "" in ids or "None" in ids:
+        sys.exit("Shot IDs must be unique and nonempty")
+    if a.id is not None and a.id not in ids:
+        sys.exit(f"No shot with ID {a.id}")
     look, chars = data.get('look', 'cg'), data.get('characters', {})
     out, fails = [], 0
     for s in data['shots']:
-        if a.id and str(s.get('id')) != a.id:
+        if a.id is not None and str(s.get('id')).strip() != a.id:
             continue
         try:
-            st, mo, depth, bad = compile_shot(s, s.get('look', look), [chars[k] for k in s.get('cast', []) if k in chars])
-        except ValueError as e:
-            print('✗', e)
+            st, mo, depth, bad = compile_shot(s, s.get('look', look), [chars[k] for k in s.get('cast', [])])
+        except (KeyError, AttributeError, TypeError, ValueError) as e:
+            print(f"✗ shot {s['id']}: check required camera/light fields and cast: {e}")
             fails += 1
             continue
         if bad:
@@ -124,8 +145,11 @@ def main():
         if len(st) > 2000:
             print(f"✗ 镜头 {s['id']} 静态提示词 {len(st)} 字符，超过 2000")
             fails += 1
-        print(f"✓ 镜头 {s['id']} 景深约 {depth:.2f} 米，静态 {len(st)} 字符")
+        depth_label = f"{depth*1000:.1f} 毫米" if depth < .01 else f"{depth:.2f} 米"
+        print(f"✓ 镜头 {s['id']} 景深约 {depth_label}，静态 {len(st)} 字符")
         out.append(f"## 镜头 {s['id']}\n\n静态：\n```\n{st}\n```\n动态：\n```\n{mo}\n```\n")
+    if fails or not out:
+        sys.exit("Invalid shot list. Existing output preserved.")
     if a.out:
         open(a.out, 'w', encoding='utf8').write('\n'.join(out))
     else:

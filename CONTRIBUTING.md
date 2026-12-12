@@ -7,3 +7,9 @@ Most valuable contributions, in order:
 4. Script portability (Linux/Windows Chrome paths, Python versions).
 
 Please render the template demo (`node tools/render-fast.js film.html out/demo.mp4 --dur 8`) before opening a PR that touches the library or scripts, and include a contact sheet if the change is visual.
+
+## Verify a change
+
+Run `bash tests/check.sh` from the repository root with Python 3.10+, NumPy, Pillow, Git and Node. Install FFmpeg and ffprobe to include generated media fixtures. For the browser suite add Puppeteer, playwright-core and a local Chromium binary, then use `CHROME=/path/to/chrome BROWSER_TESTS=1 bash tests/check.sh`. This runs locally and uses no cloud generation credits.
+
+For the starter render use `node plugins/pro-motion/skills/pro-motion/scripts/render-fast.js assets/template/film.html out/demo.mp4 --dur 8` with Puppeteer and ffmpeg-static installed. Inside a prepared project use the shorter tools/ command above. Keep generated films and downloaded references out of commits.

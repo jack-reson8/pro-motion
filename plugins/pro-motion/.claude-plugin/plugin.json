@@ -1,7 +1,7 @@
 {
   "name": "pro-motion",
-  "description": "Pro Motion collection: five skills for designed, never-cheap moving pictures. MG films in code, audio first (pro-motion-mg); stylized websites and WebGL heroes (pro-motion-web); p5.js art shorts, picture first (pro-motion-p5); AI generated films with stage gates and a shot-spec prompt compiler (pro-motion-aigc); Blender / Cycles real 3D renders (pro-motion-3d). Shared tools: tool scouting, premium floor, reference contact sheets, music analysis.",
-  "version": "2.0.0",
+  "description": "Five creative workflows for motion graphics, interactive websites, generative art, AI film storyboards and Blender renders. Shared reference analysis, continuity, audio and delivery checks.",
+  "version": "2.1.0",
   "author": {
     "name": "jack-reson8"
   },

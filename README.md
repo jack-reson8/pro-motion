@@ -1,4 +1,4 @@
-# Pro Motion · audio-first motion-graphics films with Claude Code
+# Pro Motion · Motion graphics, interactive web, generative art, AI film and Blender
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [हिन्दी](README.hi.md)
 
@@ -51,6 +51,10 @@ Every route starts the same way: a `docs/tools.md` with three candidates per nee
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="Music analysis: spectrogram, envelope and beat grid"></p>
 
+## Check the installation and try a study
+
+From the repository root run `python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py`. Keep the five skill folders beside their shared core and preserve symlinks on manual installs. Checks are read-only. Media QA uses FFmpeg, FFprobe, Pillow, NumPy and SciPy. Explore [one brief across five media](plugins/pro-motion/skills/pro-motion/references/studio-method.md), the [scroll lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/index.html), [Tidal eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) or [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json). Open the downloaded HTML examples locally.
+
 ## Install
 
 **As a Claude Code plugin (recommended)**
@@ -69,7 +73,7 @@ git clone https://github.com/jack-reson8/pro-motion
 cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
 ```
 
-Requirements: Node 18+, Python 3 with `numpy scipy matplotlib`, Chrome/Chromium (auto-detected, or `CHROME=/path`). Subject cutouts need macOS 14+. Everything else is installed per project by `scripts/setup.sh`.
+Requirements: Node 18+, Python 3 with `numpy scipy matplotlib`, Chrome/Chromium (auto-detected, or `CHROME=/path`). Subject cutouts need macOS 14+. The MG setup script installs project-local Node dependencies with --yes.
 
 **Codex** (CLI or the ChatGPT desktop app):
 

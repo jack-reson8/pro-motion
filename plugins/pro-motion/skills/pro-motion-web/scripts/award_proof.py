@@ -3,6 +3,8 @@ Usage: python3 scripts/award_proof.py docs/site/award-mechanisms.md --minimum 6
 Use --archive DIRECTORY for offline HTML snapshots named by slug (no extension).
 """
 import argparse
+import hashlib
+import json
 from datetime import date
 import html
 from pathlib import Path
@@ -32,12 +34,35 @@ def fetch(slug):
     return result.stdout
 
 
+def source_digest(text):
+    return hashlib.sha256(text.split("## Verified by award_verify.py")[0].strip().encode()).hexdigest()
+
+
+def proof_errors(document, minimum=6):
+    source = document.read_text(encoding="utf8") if document.exists() else ""
+    try:
+        proof = json.loads(document.with_suffix(".proof.json").read_text(encoding="utf8"))
+        if not isinstance(proof, dict) or proof.get("sha256") != source_digest(source):
+            return ["award evidence changed. Refresh award_proof.py --save"]
+        winners = {slug for slug, entry in proof["listings"].items() if entry["qualified"] is True}
+    except (KeyError, TypeError, ValueError, AttributeError, OSError):
+        return ["run award_proof.py on award-mechanisms.md with --minimum 6 --save"]
+    rows = [row for row in source.split("## Verified by award_verify.py")[0].splitlines()
+            if row.lstrip().startswith("|") and LINK.search(row)]
+    timed = {slug for row in rows if re.search(r"\d\s*(?:ms|s\b|°|deg|px)", row)
+             for slug in LINK.findall(row)}
+    count = len(winners & timed)
+    return [] if count >= minimum else [f"only {count} qualifying award records with timings, need {minimum}"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("document", type=Path)
     parser.add_argument("--minimum", type=int, default=1)
     parser.add_argument("--archive", type=Path)
+    parser.add_argument("--save", action="store_true", help="write companion .proof.json")
     args = parser.parse_args()
+    results = {}
     source = args.document.read_text(encoding="utf8").split("## Verified by award_verify.py")[0]
     rows = [s for s in source.splitlines() if s.lstrip().startswith("|")]
     slugs = sorted(set(LINK.findall("\n".join(rows))))
@@ -49,9 +74,14 @@ def main():
             ok, label = classify(body)
         except (OSError, UnicodeError, subprocess.SubprocessError) as exc:
             ok, label = False, str(exc)
+        results[slug] = {"qualified": ok, "award": label if ok else "not counted"}
         count += ok
         print("+" if ok else "-", slug, label)
     print(f"{count}/{len(slugs)} qualifying listings. Check site identities and versions separately.")
+    if args.save:
+        record = {"date": date.today().isoformat(), "mode": "archive" if args.archive else "live",
+                  "sha256": source_digest(source), "listings": results}
+        args.document.with_suffix(".proof.json").write_text(json.dumps(record, indent=2) + "\n", encoding="utf8")
     return int(count < max(args.minimum, 1))
 
 

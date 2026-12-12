@@ -14,12 +14,20 @@ import pathlib
 import re
 import subprocess
 import sys
+import shlex
 
 HOME = pathlib.Path.home()
+BUNDLE = pathlib.Path(__file__).resolve().parent.parent / "skills"
+
+
+def bundled(path):
+    return BUNDLE / path if BUNDLE.is_dir() else HOME / ".claude/skills" / path
+
+
 SCRIPTS = {
-    "web": HOME / ".claude/skills/pro-motion-web/scripts/web_gate.py",
-    "film": HOME / ".claude/skills/pro-motion/scripts/film_gate.py",
-    "aigc": HOME / ".claude/skills/pro-motion-aigc/scripts/ai_film_gate.py",
+    "web": bundled("pro-motion-web/scripts/web_gate.py"),
+    "film": bundled("pro-motion/scripts/film_gate.py"),
+    "aigc": bundled("pro-motion-aigc/scripts/ai_film_gate.py"),
     "ad": HOME / ".claude/skills/advertisement/scripts/ad_gate.py",
     "launch": HOME / ".claude/skills/pro-launch/scripts/phase_gate.py",
 }
@@ -57,6 +65,8 @@ def block(reason: str) -> None:
 
 def run_gate(script: pathlib.Path, args: list[str], cwd: pathlib.Path) -> tuple[bool, str]:
     if not script.exists():
+        if script in (SCRIPTS["web"], SCRIPTS["film"], SCRIPTS["aigc"]):
+            return False, f"missing gate: {script}. Install all five skills and their shared core."
         return True, ""
     try:
         p = subprocess.run(
@@ -69,28 +79,42 @@ def run_gate(script: pathlib.Path, args: list[str], cwd: pathlib.Path) -> tuple[
         out = (p.stdout + "\n" + p.stderr).strip()
         return p.returncode == 0, out
     except Exception as e:
-        return True, f"gate skipped ({e})"
+        return False, f"gate error ({e})"
 
 
-def check_critic_review(root: pathlib.Path) -> tuple[bool, str]:
-    """Ensure independent Critic subagent review exists and passed before shipping."""
-    candidates = [
-        root / "docs/critic-review.md",
-        root / "docs/site/critic-review.md",
-        root / "docs/ad/critic-review.md",
-        root / "docs/launch/critic-review.md",
-    ]
-    found = next((p for p in candidates if p.exists()), None)
-    if not found:
-        return False, (
-            "Missing independent Critic review (`docs/critic-review.md` or `docs/site/critic-review.md`).\n"
-            "Dispatch a fresh Critic subagent (with NO builder history — only ref screenshots + our output + checklist) "
-            "and write ≥3 concrete gaps + `VERDICT: PASS` before shipping."
-        )
-    txt = found.read_text(encoding="utf-8", errors="ignore")
-    if not re.search(r"VERDICT\s*:\s*PASS\b", txt, re.IGNORECASE):
-        return False, f"Independent Critic review in {found.name} does not contain `VERDICT: PASS`. Fix all gaps first."
+def check_critic_review(root, route):
+    files = {"web": "site", "ad": "ad", "launch": "launch", "film": "film",
+             "aigc": "ai-film", "p5": "p5", "3d": "3d"}
+    paths = [root / "docs" / files[route] / "critic-review.md"]
+    if route != "web":
+        paths.append(root / "docs/critic-review.md")
+    path = next((p for p in paths if p.is_file()), None)
+    if not path:
+        return False, f"Missing {route} review: {paths[0]}"
+    text = path.read_text(encoding="utf-8", errors="replace")
+    verdicts = re.findall(r"(?im)^[ \t]*VERDICT[ \t]*:[ \t]*(PASS|FAIL)[ \t]*$", text)
+    if not verdicts or verdicts[-1].upper() != "PASS":
+        return False, f"{path}: latest standalone VERDICT must be PASS after review."
     return True, ""
+
+
+def research_commit(command, cwd):
+    """Only a plain git commit whose entire staged change is research material."""
+    try:
+        words = shlex.split(command)
+    except ValueError:
+        return False
+    if words[:2] != ["git", "commit"] or any(c in command for c in ";&|\n"):
+        return False
+    if words[2:] and not (len(words) == 4 and words[2] in ("-m", "--message")):
+        return False
+    result = subprocess.run(["git", "diff", "--cached", "--no-renames", "--name-only", "-z"],
+                            cwd=cwd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    paths = result.stdout.strip(b"\0").split(b"\0")
+    return result.returncode == 0 and all(
+        p.startswith((b"docs/", b"refs/", b"stills/")) and
+        p.lower().endswith((b".md", b".txt", b".json", b".png", b".jpg", b".webp"))
+        for p in paths)
 
 
 def main() -> None:
@@ -115,6 +139,7 @@ def main() -> None:
 
     target_path = None
     is_ship = False
+    render = False
     if is_write:
         fp = inp.get("file_path") or inp.get("path") or inp.get("Path") or ""
         if not fp or DOC_PATH_RE.search(fp):
@@ -126,9 +151,12 @@ def main() -> None:
             target_path = (cwd / target_path).resolve()
     elif is_bash:
         cmd = inp.get("command") or inp.get("CommandLine") or ""
-        if not SHIP_RE.search(cmd):
+        is_ship = bool(SHIP_RE.search(cmd))
+        render = bool(re.search(r"render-fast\.js\s+[^;&|]*\.mp4\b", cmd)) and "--stills" not in cmd
+        if not is_ship and not render:
             sys.exit(0)
-        is_ship = True
+        if is_ship and research_commit(cmd, cwd):
+            sys.exit(0)
         target_path = cwd
     else:
         sys.exit(0)
@@ -139,17 +167,23 @@ def main() -> None:
     has_web = (root / "docs/site").is_dir()
     has_ad = (root / "docs/ad").is_dir() or (root / "docs/ads").is_dir()
     has_launch = (root / "docs/launch").is_dir() or (root / "docs/ledger.md").is_file()
-    has_film = (root / "docs/film").is_dir() or (root / "shot-map.md").is_file()
-    has_aigc = (root / "docs/aigc").is_dir() or (root / "prompts/shots.json").is_file()
+    has_film = (root / "docs/film").is_dir() or any((root / p).is_file() for p in
+        ("shot-map.md", "shotmap.md", "docs/shotmap.md"))
+    has_p5 = (root / "docs/scene.md").is_file() or (root / "docs/p5").is_dir()
+    has_3d = (root / "docs/3d").is_dir()
+    has_aigc = (root / "docs/ai-film").is_dir() or (root / "docs/aigc").is_dir() or (root / "prompts/shots.json").is_file()
 
-    if not any((has_web, has_ad, has_launch, has_film, has_aigc)):
+    if not any((has_web, has_ad, has_launch, has_film, has_aigc, has_p5, has_3d)):
         sys.exit(0)  # Not a governed craft project; do not interfere
 
     # 1. Enforce Independent Critic Review on every ship / deploy / commit
     if is_ship:
-        ok, msg = check_critic_review(root)
-        if not ok:
-            block(msg)
+        for route, active in (("web", has_web), ("ad", has_ad), ("launch", has_launch),
+                              ("film", has_film), ("aigc", has_aigc), ("p5", has_p5), ("3d", has_3d)):
+            if active:
+                ok, msg = check_critic_review(root, route)
+                if not ok:
+                    block(msg)
 
     # 2. Enforce Skill-specific Gate Scripts
     if has_web:
@@ -169,11 +203,11 @@ def main() -> None:
         if not ok:
             block(f"pro-launch gate failed (`phase_gate.py`):\n{out}")
 
-    if has_aigc:
-        ok, out = run_gate(SCRIPTS["aigc"], [str(root)], root)
+    if has_aigc and is_ship:
+        ok, out = run_gate(SCRIPTS["aigc"], [str(root), "--stage", "ship"], root)
         if not ok:
             block(f"pro-motion-aigc gate failed (`ai_film_gate.py`):\n{out}")
-    elif has_film:
+    if has_film and not (has_p5 or has_3d or has_aigc) and (is_ship or render):
         ok, out = run_gate(SCRIPTS["film"], [str(root)], root)
         if not ok:
             block(f"pro-motion film gate failed (`film_gate.py`):\n{out}")

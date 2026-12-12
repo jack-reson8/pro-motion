@@ -1,12 +1,14 @@
 {
   "name": "pro-motion",
-  "description": "Pro Motion: audio-first motion-graphics launch, brand and TVC films, rendered in code and cut to the music.",
-  "owner": { "name": "jack-reson8" },
+  "description": "Five creative workflows for motion graphics, interactive websites, generative art, AI film storyboards and Blender renders. Shared reference analysis, continuity, audio and delivery checks.",
+  "owner": {
+    "name": "jack-reson8"
+  },
   "plugins": [
     {
       "name": "pro-motion",
       "source": "./plugins/pro-motion",
-      "description": "Audio-first MG films in code (canvas → MP4): pick an unconventional campaign mechanism (12 stunt levers), plan the music as a marketing asset (sonic logo, hooks, Suno/Udio prompts, post-production), then beat analysis, reference contact sheets, style frames, protagonist shot maps, motion library with 40+ AE / Blender-style effects, parallel rendering, multi-language cuts."
+      "description": "Five creative workflows for motion graphics, interactive websites, generative art, AI film storyboards and Blender renders. Shared reference analysis, continuity, audio and delivery checks."
     }
   ]
 }

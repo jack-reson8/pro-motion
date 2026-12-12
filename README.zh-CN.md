@@ -1,4 +1,4 @@
-# Pro Motion · 用 Claude Code 做"音频先行"的 MG 动画片
+# Pro Motion · 五种动态设计工作流
 
 [English](README.md) | 简体中文 | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [हिन्दी](README.hi.md)
 
@@ -55,6 +55,10 @@ Pro Motion 是一个合集。每个 skill 单独触发，共用一层工具：�
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="音乐分析:频谱图、能量包络和节拍网格"></p>
 
+## 安装自检与案例
+
+在仓库根目录运行 `python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py`。五个入口共享同级的 pro-motion 目录。手动安装需保留符号链接。脚本不会安装软件。音画验收需要 FFmpeg、FFprobe、Pillow、NumPy 和 SciPy。按任务选读[跨媒介案例](plugins/pro-motion/skills/pro-motion/references/studio-method.md)、[动效实验](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/index.html)、[循环艺术](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)与[分镜输入](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json)。
+
 ## 安装
 
 **作为 Claude Code 插件(推荐)**
@@ -79,7 +83,7 @@ cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skil
 - Chrome 或 Chromium(会自动查找，也可以用 `CHROME=/路径` 指定);
 - 人像抠图需要 macOS 14 以上。
 
-其余依赖由 `scripts/setup.sh` 按项目自动安装。
+MG 的 Node 依赖通过 setup.sh --yes 在项目内安装。
 
 **Codex**（CLI 或 ChatGPT 桌面版）：
 

@@ -5,9 +5,14 @@ description: "Pro Motion · p5: make 7–15 s generative / p5.js / shader art sh
 
 # Pro Motion · p5 — art shorts, picture first
 
+For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
+
 Part of the Pro Motion collection. Ads and launch films are `pro-motion-mg` (audio first); here the order is the opposite: the picture is approved first, the music is fitted afterwards. Jack 2026-10-27:「画面好看第一位 后面再根据音乐调整」.
 
 Shared files are in `core/`. When `references/digital-art-short.md` names `art-brief.md`, `creative-process.md`, `lessons.md`, `music_fit.py`, `music_events.py` or `ship_check.py`, they are at `core/assets/template/`, `core/references/` and `core/scripts/`.
+
+## Worked loop
+Open [Tidal eye](assets/tide.html) offline. The eclipse, field displacement and highlight share a periodic angle. Paper grain is generated once from a fixed seed. Reinterpret the physical law with a different material before borrowing the composition. For HTML canvas exports, expose #c, READY, DUR and render(t). After preparing the shared tools, run `node tools/seek-check.cjs tide.html --loop --fps 30` on a copy. The check compares five out-of-order samples, exact loop endpoints and pixel change across the seam. Also inspect direction and perceived rhythm. A silent study demonstrates motion only.
 
 ## Steps
 
@@ -18,11 +23,11 @@ Shared files are in `core/`. When `references/digital-art-short.md` names `art-b
 2. The idea must pass its gate: an everyday symbol transforms itself by its own material into what it secretly means. Natural matter is a shader; one set; reads without a person on screen.
 3. 2–3 silent direction frames in parallel (brief `core/assets/template/art-brief.md`; at most 2 Opus subagents per session, so the third direction is made in the main session), side by side; the user picks; fix only what was named weak.
 4. Render deterministically (pure `render(t)`, `rand(seed)`, no state between frames), as in step 6 of `<this skill's base directory>/../pro-motion-mg/SKILL.md`.
-5. Music after the look is approved (`core/scripts/music_fit.py`), real recordings per event, the creator's BGM at 1:1.
+5. Music after the look is approved (`core/scripts/music_fit.py`), real recordings per event, a cleared recording matched to the picture events.
 6. `python3 <this skill's base directory>/core/scripts/ship_check.py <film> --cuts … --music … --sfx … --hits` must print ✓ before every delivery; it includes the Premium floor.
 7. Iterate by timestamp; taste feedback (「土」「廉价」) goes back to step 3, not to patching. Log it in `core/references/lessons.md`.
 
 
-## Hard Enforcement (PreToolUse Hook + Independent Critic)
-- **Physical Gate (`~/.claude/hooks/craft_gate_hook.py`)**: Enforced on `PreToolUse`; blocks shipping/commits when `film_gate.py` or `docs/critic-review.md` (`VERDICT: PASS`) is missing (exit 2).
+## Production review
+The packaged Claude hook runs only when enabled by the host. Use the route checks directly on other hosts. For a production review, attach evidence and put the final verdict on its own line. Missing evidence stays pending. Code-only maintenance and research use the checks for their actual scope.
 - **Independent Critic Subagent**: Before showing direction frames or final shorts, dispatch a fresh Critic subagent (no builder history — only ref frames + our render + `core/references/aesthetic-checklist.md`) and write ≥3 gaps + `VERDICT: PASS/FAIL` to `docs/critic-review.md`.
