@@ -116,7 +116,7 @@ class Project(unittest.TestCase):
         self.cmd(sys.executable, CORE / 'continuity.py', path)
         self.cmd(sys.executable, AI / 'shot_compiler.py', path, '--out', 'prompts.md')
         prompts = (self.d / 'prompts.md').read_text()
-        self.assertNotIn('face sits', prompts)
+        self.assertNotRegex(prompts, r'(?i)\b(cheek|face|skin|ears|eye|characters)\b')
         for key in ('unknown', 'invalid'):
             arg = path
             if key == 'invalid':

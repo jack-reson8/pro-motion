@@ -30,7 +30,7 @@ LOOKS = {
 }
 
 
-def direction(az):
+def direction(az, empty=False):
     az = (az + 180) % 360 - 180
     side = 'camera right' if az > 0 else 'camera left'
     a = abs(az)
@@ -41,7 +41,7 @@ def direction(az):
     if a < 110:
         return f'from the side, {side}'
     if a < 155:
-        return f'three-quarter back from {side}, rim on the far cheek'
+        return f'three-quarter back from {side}' + ('' if empty else ', rim on the far cheek')
     return 'from directly behind the subject'
 
 
@@ -85,17 +85,23 @@ def compile_shot(s, look, characters):
     fg = s.get('foreground')
     empty = 'cast' in s and not s['cast']  # no characters: no skin words, and the identity line says environment
     identity = {'cg': '3D rendered CG environment from a Japanese game cinematic, real geometry and physical materials, filmed like a real movie.'}.get(look) if empty else None
+    if empty:
+        identity = {
+            'minifig': 'Miniature set built from physical toy bricks with molded seams and scuffs.',
+            'anime': 'Hand-drawn Japanese animation background, cel shading and painted textures.',
+            'toon3d': 'Toon-shaded 3D set with stepped lighting and variable ink lines.',
+        }.get(look, identity)
     skin = '' if empty else 'Warm reddish shadow terminator on skin. '
     fg_line = f" Foreground: {fg['who']}, large and out of focus, filling {round(fg['share'] * 100)}% of the frame on the {'left' if s.get('subject_x', 'right') == 'right' else 'right'}." if fg else ''
     place_x = {'left': 'left third', 'right': 'right third', 'center': 'centre'}[s.get('subject_x', 'right')]
     fill = l.get('fill', 'dim skylight')
-    light = (f"LIGHT: {l['source']}, out of frame, {direction(l['azimuth'])}, {l['elevation']} degrees above the horizon, {kelvin_word(l['kelvin'])} about {l['kelvin']}K, {shadow_len(l['elevation'])}. "
+    light = (f"LIGHT: {l['source']}, out of frame, {direction(l['azimuth'], empty)}, {l['elevation']} degrees above the horizon, {kelvin_word(l['kelvin'])} about {l['kelvin']}K, {shadow_len(l['elevation'])}. "
              f"{l.get('blocker', '')} Shadow side {l['ratio']} stops below the key, filled only by {fill}. {skin}" +
              (s.get('grade') or f"Expose for the highlights: the face sits {l['under']} stop under normal, nothing in frame is close to white{', ' + l['sky'] if l.get('sky') else ''}. Shadows lean slightly green, printed Kodak 500T film stock, soft highlight shoulder."))
     base = f"{identity or LOOKS[look]} {('Restore this exact composition: ' + s['restore'] + ' ') if s.get('restore') else ''}{s['place']}. Subject in the {place_x}, {s['size']} framing.{fg_line} {s['focus']} in focus. {s['hero'].rstrip('.')}."
     if characters:
         base += ' ' + ' '.join(characters)
-    lens = f"{c['focal']}mm at f/{c['stop']}, camera {c.get('height', 'at eye level')}, {c['distance_m']} m from the subject, {focus_word}, no bokeh circles. {'' if s.get('restore') else 'Not looking at camera.'}"
+    lens = f"{c['focal']}mm at f/{c['stop']}, camera {c.get('height', 'level with the subject' if empty else 'at eye level')}, {c['distance_m']} m from the subject, {focus_word}, no bokeh circles. {'' if s.get('restore') else 'Not looking at camera.'}"
     neg = 'No neon, no rim light glow, no flare, no text, no logos.' if look in ('cg', 'minifig') else 'No text, no logos.'
     if 'flare' in s.get('restore', '').lower():  # the source shot has a flare: don't ban it
         neg = neg.replace(' no flare,', '')
@@ -105,7 +111,7 @@ def compile_shot(s, look, characters):
     still = f"{base}\n{light}\n{lens} {neg}"
     motion = (f"Hold the look of the reference image. One camera move: {c.get('move', 'static')}.\n"
               f"Starts: {s['start']}\nEnds: {s['end']}\nHero: {s['hero']}\nOthers: {s['others']}\nWorld: {s['world']}\n"
-              f"Light stays: {l['source']} {direction(l['azimuth'])}, nothing close to white. No sudden cuts. SFX only, no music, no speech. No text.")
+              f"Light stays: {l['source']} {direction(l['azimuth'], empty)}, nothing close to white. No sudden cuts. SFX only, no music, no speech. No text.")
     bad = lint(still) + lint(motion)
     return still, motion, depth, bad
 
