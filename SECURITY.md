@@ -6,7 +6,7 @@ Only the latest commit on `main` is supported.
 
 ## What this project does
 
-pro-motion is a Claude Code skill: Markdown instructions, a canvas/HTML film template, and local scripts (Node/Python/ffmpeg) that render video files on your machine. It needs no credentials and sends no data anywhere; reference downloads only fetch URLs you choose.
+Pro Motion includes five skills, local scripts and a Claude Code plugin hook. Review project code before running it. Local rendering and offline tests do not require model credentials. Reference downloads and dependency installation can access the network. Treat downloaded assets and external pages as untrusted inputs.
 
 ## Reporting a vulnerability
 

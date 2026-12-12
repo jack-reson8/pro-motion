@@ -1,13 +1,56 @@
-# Pro Motion · Motion graphics, interactive web, generative art, AI film and Blender
+# Pro Motion · Five creative skills for Codex and Claude Code
 
 English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [हिन्दी](README.hi.md)
 
-<p align="center"><img src="docs/share.png" alt="Pro Motion: music in, launch film out" width="100%"></p>
-<p align="center"><img src="docs/proof.png" alt="Frames from the film made with Pro Motion" width="100%"></p>
-<p align="center"><sub>Part of <a href="https://github.com/jack-reson8/copy-that"><b>Copy That</b></a> · install the whole set in one line</sub></p>
-<p align="center"><a href="https://jack-reson8.github.io/skill-skill/check/"><img src="https://img.shields.io/badge/skill%20health-100%2F100-brightgreen" alt="skill health 100/100"></a></p>
+Choose a medium and try a small scene before building the full piece. Each skill shares the same tools for research, continuity and delivery checks.
 
-**Give Claude a product (and a track, or let it plan one). Get a launch film, brand film or TVC that is designed, not templated — rendered in code, cut to the beat, in minutes.**
+- [`pro-motion-web`](plugins/pro-motion/skills/pro-motion-web/SKILL.md) · Interactive sites and scroll stories
+- [`pro-motion-mg`](plugins/pro-motion/skills/pro-motion-mg/SKILL.md) · Music-led motion graphics
+- [`pro-motion-p5`](plugins/pro-motion/skills/pro-motion-p5/SKILL.md) · Generative loops
+- [`pro-motion-aigc`](plugins/pro-motion/skills/pro-motion-aigc/SKILL.md) · Storyboards and shot planning
+- [`pro-motion-3d`](plugins/pro-motion/skills/pro-motion-3d/SKILL.md) · Blender product films
+
+[Model handoff](plugins/pro-motion/skills/pro-motion/references/handoff.md) · GPT-6.3 Astra / Claude Opus 5.6 / Gemini 4 Krypton
+
+[v1.2.0 · Motion Lab.html + Tidal Eye.html](https://github.com/jack-reson8/pro-motion/releases/tag/v1.2.0)
+
+[![Motion Lab · five interactive studies](docs/Motion-Frames.jpg)](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/)
+
+## Install
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add jack-reson8/pro-motion
+codex plugin add pro-motion@pro-motion
+```
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add jack-reson8/pro-motion
+claude plugin install pro-motion@pro-motion
+```
+
+Keep the five folders and the shared core together. For a manual install, copy the contents of the cloned skills directory into your agent’s skills folder, preserving symbolic links.
+
+## Try the examples locally
+
+```bash
+git clone https://github.com/jack-reson8/pro-motion.git
+cd pro-motion
+python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py
+```
+
+Python 3.10+ · Node.js 18+ · Chromium · FFmpeg / ffprobe · NumPy / SciPy / Pillow / Matplotlib
+
+[Studio](plugins/pro-motion/skills/pro-motion/references/studio-method.md) · [Motion Lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/) · [React Bits + Motion + Drei](plugins/pro-motion/skills/pro-motion-web/references/web-kb/libraries.md) · [Tidal Eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) · [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json) · [QA](CONTRIBUTING.md)
+
+[![Tidal Eye · loop](docs/Tidal-Eye.jpg)](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)
+
+> `$pro-motion-web` Keep the cup still. Let a reflection trace its rim as I scroll. Make the comparison work with a keyboard and reduced motion.
+
+## pro-motion-mg · Music-led motion graphics
 
 <table><tr>
 <td align="center"><img src="docs/showcase-launch.gif" width="260"><br><sub><b>Launch film</b> · product UI, effects that perform, 5 language cuts</sub></td>
@@ -15,27 +58,7 @@ English | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국�
 <td align="center"><img src="docs/demo.gif" width="260"><br><sub><b>Starter template</b> · 8 s demo you get on install</sub></td>
 </tr></table>
 
-<sub>Films made with this skill for <b>Tutti</b>, a photo-play app. Full-length versions are attached to the <a href="https://github.com/jack-reson8/pro-motion/releases">latest release</a>.</sub>
-
-Most "AI video" today is either a template (3D phone + App Store badge) or a generated clip you can't direct. Pro Motion takes a third path: **the music is planned as a marketing asset first, then Claude writes the film as code** — a deterministic `render(t)` on a canvas — so every hit lands on the music to the 16th note, every transition is designed, and any shot can be changed by timestamp and re-rendered in seconds.
-
-It is the method distilled from a real project that went through ~10 rounds of "this looks like a PowerPoint", "the material is ugly", "the text floats on top", "I said stylized, not pop art" — until the cuts were accepted. **The method made the difference, so the method is what this skill encodes.**
-
-## Five skills, one install
-
-Pro Motion is a collection. Each skill triggers on its own; they share one core of tools (tool scouting, the never-cheap floor, reference contact sheets, music analysis).
-
-| Skill | Makes | Order |
-|---|---|---|
-| `pro-motion-mg` | launch, brand and TVC films, explainers, rendered in code | audio first |
-| `pro-motion-web` | official sites, landing pages, WebGL heroes | liked reference → layer dump → technique sheet → style frame → build |
-| `pro-motion-p5` | p5.js / shader art shorts | picture first, music fitted after |
-| `pro-motion-aigc` | AI generated films, TVCs, trailer remakes (Seedance, Kling, GPT Image) | story → shot list → board → animatic → paid generation, with stage gates |
-| `pro-motion-3d` | Blender / Cycles product films, LEGO films, lyric PVs | one-frame speed test → render → grain-safe finish, desktop + phone |
-
-Every route starts the same way: a `docs/tools.md` with three candidates per need, checked by `tools_check.py`.
-
-## pro-motion-mg, step by step
+<sub>Films made with this skill for <b>Tutti</b>, a photo-play app. Full-length versions are attached to <a href="https://github.com/jack-reson8/pro-motion/releases/tag/v1.1.0">v1.1.0</a>.</sub>
 
 | Step | What Claude does |
 |---|---|
@@ -51,45 +74,6 @@ Every route starts the same way: a `docs/tools.md` with three candidates per nee
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="Music analysis: spectrogram, envelope and beat grid"></p>
 
-## Check the installation and try a study
-
-From the repository root run `python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py`. Keep the five skill folders beside their shared core and preserve symlinks on manual installs. Checks are read-only. Media QA uses FFmpeg, FFprobe, Pillow, NumPy and SciPy. Explore [one brief across five media](plugins/pro-motion/skills/pro-motion/references/studio-method.md), the [scroll lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/index.html), [Tidal eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) or [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json). Open the downloaded HTML examples locally.
-
-## Install
-
-**As a Claude Code plugin (recommended)**
-
-In a session: `/plugin install pro-motion --marketplace jack-reson8/pro-motion` — or from the shell:
-
-```bash
-claude plugin marketplace add jack-reson8/pro-motion
-claude plugin install pro-motion@pro-motion
-```
-
-**As a plain skill**
-
-```bash
-git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
-```
-
-Requirements: Node 18+, Python 3 with `numpy scipy matplotlib`, Chrome/Chromium (auto-detected, or `CHROME=/path`). Subject cutouts need macOS 14+. The MG setup script installs project-local Node dependencies with --yes.
-
-**Codex** (CLI or the ChatGPT desktop app):
-
-```bash
-codex plugin marketplace add jack-reson8/pro-motion
-codex plugin add pro-motion@pro-motion
-```
-
-Or copy `plugins/pro-motion/skills/*` into `~/.codex/skills/`. The skill follows the open [Agent Skills](https://agentskills.io) standard, so it works in Claude Code, Codex and any agent that reads SKILL.md.
-
-**Other agents** (Cursor, Gemini CLI, GitHub Copilot and other agents supported by the skills CLI):
-
-```bash
-npx skills add jack-reson8/pro-motion
-```
-
 ## Use it
 
 Just ask, with a track:
@@ -104,20 +88,17 @@ Claude follows the skill: analyses the music, researches with contact sheets, sh
 
 ## What's inside
 
-```
+```text
 plugins/pro-motion/skills/
-├── pro-motion-mg/     SKILL.md                      # MG films, audio first
-├── pro-motion-web/    SKILL.md, references/web-craft.md, web-kb/, scripts/web_*.js|py, assets/web-hero/
-├── pro-motion-p5/     SKILL.md, references/digital-art-short.md
-├── pro-motion-aigc/   SKILL.md, references/film-system.md · cg-film-look.md · style-prompts.md, scripts/shot_compiler.py · ai_film_gate.py · light_check.py
-├── pro-motion-3d/     SKILL.md, references/blender-recipes.md · pitfalls.md, scripts/finish.sh
-└── pro-motion/        shared core (every skill links to it as core/)
-    ├── scripts/       tools_check.py · premium_check.py · ship_check.py · film_gate.py · refs_gate.py · setup.sh · analyze_music.py · music_events.py · render-fast.js · ref_frames.sh · cutout.swift …
-    ├── assets/template/
-    └── references/    tool-scout.md · aesthetic-checklist.md · audio-first.md · vfx-techniques.md · sourcing.md · voice-casting.md · creative-process.md · brand-system.md · unconventional-marketing.md · campaign-cases.md · lessons.md
+├── pro-motion-web/   assets/motion-lab/ · references/web-kb/
+├── pro-motion-mg/    SKILL.md
+├── pro-motion-p5/    assets/tide.html
+├── pro-motion-aigc/  assets/kiln.json · scripts/shot_compiler.py
+├── pro-motion-3d/    scripts/shot_probe.py
+└── pro-motion/       assets/template/ · scripts/ · references/
 ```
 
-## Principles (the short version)
+## pro-motion-mg · Principles (the short version)
 
 1. **The music is the edit.** Read the spectrogram; land every move on a mapped event.
 2. **Look at real frames, never design from memory.**
@@ -129,6 +110,6 @@ plugins/pro-motion/skills/
 
 ## Licence
 
-Code and docs: MIT (see `LICENSE`). Bundled fonts: SIL Open Font License 1.1 (Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — see `assets/template/assets/fonts/LICENSES.md`. References you download with `ref_frames.sh` are for private study only; don't redistribute them.
+Code and docs: MIT (see `LICENSE`). Bundled fonts: SIL Open Font License 1.1 (Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — see [LICENSES.md](plugins/pro-motion/skills/pro-motion/assets/template/assets/fonts/LICENSES.md). References you download with `ref_frames.sh` are for private study only; don't redistribute them.
 
 Contributions welcome — new motion primitives, transitions, technique sheets and lessons especially. See `CONTRIBUTING.md`.

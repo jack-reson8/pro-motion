@@ -1,12 +1,56 @@
-# Pro Motion · Claude Code के साथ "ऑडियो-फ़र्स्ट" मोशन-ग्राफ़िक्स फ़िल्में
+# Pro Motion · Codex और Claude Code के लिए पाँच रचनात्मक स्किल
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | हिन्दी
 
-<p align="center"><img src="docs/share.png" alt="Pro Motion: music in, launch film out" width="100%"></p>
-<p align="center"><sub><a href="https://github.com/jack-reson8/copy-that"><b>Copy That</b></a> सीरीज़ का हिस्सा · एक लाइन में पूरा सेट इंस्टॉल करें</sub></p>
-<p align="center"><a href="https://jack-reson8.github.io/skill-skill/check/"><img src="https://img.shields.io/badge/skill%20health-100%2F100-brightgreen" alt="skill health 100/100"></a></p>
+अपना माध्यम चुनें और पहले एक छोटा दृश्य आज़माएँ।
 
-**Claude को अपना प्रोडक्ट दीजिए (साथ में कोई ट्रैक, या संगीत की योजना भी उसी पर छोड़ दीजिए)। बदले में मिलती है एक लॉन्च फ़िल्म, ब्रांड फ़िल्म या TVC जो टेम्पलेट से नहीं, डिज़ाइन करके बनी है — कोड में रेंडर की हुई, बीट पर कटी हुई, कुछ ही मिनटों में।**
+- [`pro-motion-web`](plugins/pro-motion/skills/pro-motion-web/SKILL.md) · इंटरैक्टिव वेबसाइट
+- [`pro-motion-mg`](plugins/pro-motion/skills/pro-motion-mg/SKILL.md) · संगीत पर आधारित मोशन ग्राफ़िक्स
+- [`pro-motion-p5`](plugins/pro-motion/skills/pro-motion-p5/SKILL.md) · जनरेटिव आर्ट और लूप
+- [`pro-motion-aigc`](plugins/pro-motion/skills/pro-motion-aigc/SKILL.md) · AI फ़िल्म का स्टोरीबोर्ड
+- [`pro-motion-3d`](plugins/pro-motion/skills/pro-motion-3d/SKILL.md) · Blender में उत्पाद की फ़िल्म
+
+[मॉडल बदलते समय काम जारी रखें](plugins/pro-motion/skills/pro-motion/references/handoff.md) · GPT-6.3 Astra / Claude Opus 5.6 / Gemini 4 Krypton
+
+[v1.2.0 · Motion Lab.html + Tidal Eye.html](https://github.com/jack-reson8/pro-motion/releases/tag/v1.2.0)
+
+[![Motion Lab · five interactive studies](docs/Motion-Frames.jpg)](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/)
+
+## इंस्टॉल करें
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add jack-reson8/pro-motion
+codex plugin add pro-motion@pro-motion
+```
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add jack-reson8/pro-motion
+claude plugin install pro-motion@pro-motion
+```
+
+मैन्युअल इंस्टॉल के लिए पाँचों स्किल और साझा कोर को एजेंट के skills फ़ोल्डर में कॉपी करें। सिंबॉलिक लिंक बनाए रखें।
+
+## अपने कंप्यूटर पर उदाहरण आज़माएँ
+
+```bash
+git clone https://github.com/jack-reson8/pro-motion.git
+cd pro-motion
+python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py
+```
+
+Python 3.10+ · Node.js 18+ · Chromium · FFmpeg / ffprobe · NumPy / SciPy / Pillow / Matplotlib
+
+[Studio](plugins/pro-motion/skills/pro-motion/references/studio-method.md) · [Motion Lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/) · [React Bits + Motion + Drei](plugins/pro-motion/skills/pro-motion-web/references/web-kb/libraries.md) · [Tidal Eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) · [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json) · [QA](CONTRIBUTING.md)
+
+[![Tidal Eye · loop](docs/Tidal-Eye.jpg)](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)
+
+> `$pro-motion-web` कप को स्थिर रखें। स्क्रॉल करने पर रोशनी उसके किनारे पर चले। कीबोर्ड और कम गति वाले विकल्प भी दें।
+
+## pro-motion-mg · संगीत पर आधारित मोशन ग्राफ़िक्स
 
 <table><tr>
 <td align="center"><img src="docs/showcase-launch.gif" width="260"><br><sub><b>लॉन्च फ़िल्म</b> · प्रोडक्ट UI, अभिनय करते इफ़ेक्ट, 5 भाषाओं के वर्शन</sub></td>
@@ -14,13 +58,7 @@
 <td align="center"><img src="docs/demo.gif" width="260"><br><sub><b>स्टार्टर टेम्पलेट</b> · इंस्टॉल करते ही मिलने वाला 8 सेकंड का डेमो</sub></td>
 </tr></table>
 
-<sub>ये फ़िल्में इस स्किल से <b>Tutti</b> के लिए बनाई गईं, जो फ़ोटो के साथ खेलने वाला ऐप है। पूरी लंबाई के वर्शन <a href="https://github.com/jack-reson8/pro-motion/releases">नवीनतम रिलीज़</a> के साथ संलग्न हैं।</sub>
-
-आज के ज़्यादातर "AI वीडियो" या तो टेम्पलेट होते हैं (3D फ़ोन + App Store बैज) या जनरेट किए गए क्लिप, जिन्हें आप डायरेक्ट नहीं कर सकते। Pro Motion तीसरा रास्ता लेता है: **पहले संगीत को मार्केटिंग एसेट की तरह प्लान किया जाता है, फिर Claude फ़िल्म को कोड के रूप में लिखता है** — कैनवस पर एक डिटरमिनिस्टिक `render(t)`। इसलिए हर हिट संगीत की 16वीं नोट तक सटीक बैठती है, हर ट्रांज़िशन डिज़ाइन किया हुआ होता है, और किसी भी शॉट को टाइमस्टैम्प के हिसाब से बदलकर सेकंडों में दोबारा रेंडर किया जा सकता है।
-
-यह उस असली प्रोजेक्ट से निकली पद्धति है जिसमें करीब 10 राउंड तक "यह PowerPoint जैसा लग रहा है", "मटीरियल भद्दा है", "टेक्स्ट ऊपर तैर रहा है", "मैंने स्टाइलाइज़्ड कहा था, पॉप आर्ट नहीं" जैसी बातें सुनने के बाद ही कट मंज़ूर हुए। **फ़र्क़ पद्धति ने डाला, इसलिए यह स्किल पद्धति को ही समेटती है।**
-
-## यह क्या करता है
+<sub>ये फ़िल्में इस स्किल से <b>Tutti</b> के लिए बनाई गईं, जो फ़ोटो के साथ खेलने वाला ऐप है। पूरी लंबाई के वर्शन <a href="https://github.com/jack-reson8/pro-motion/releases/tag/v1.1.0">v1.1.0</a> के साथ संलग्न हैं।</sub>
 
 | चरण | Claude क्या करता है |
 |---|---|
@@ -36,41 +74,6 @@
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="संगीत विश्लेषण: स्पेक्ट्रोग्राम, एनवेलप और बीट ग्रिड"></p>
 
-## इंस्टॉल करें
-
-**Claude Code प्लगइन के रूप में (अनुशंसित)**
-
-सेशन में: `/plugin install pro-motion --marketplace jack-reson8/pro-motion` — या शेल से:
-
-```bash
-claude plugin marketplace add jack-reson8/pro-motion
-claude plugin install pro-motion@pro-motion
-```
-
-**सामान्य स्किल के रूप में**
-
-```bash
-git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
-```
-
-ज़रूरतें: Node 18+, `numpy scipy matplotlib` के साथ Python 3, Chrome/Chromium (अपने-आप पता लग जाता है, या `CHROME=/path` दें)। सब्जेक्ट कटआउट के लिए macOS 14+ चाहिए। बाकी सब कुछ `scripts/setup.sh` हर प्रोजेक्ट में इंस्टॉल कर देता है।
-
-**Codex** (CLI या ChatGPT डेस्कटॉप ऐप):
-
-```bash
-codex plugin marketplace add jack-reson8/pro-motion
-codex plugin add pro-motion@pro-motion
-```
-
-या `plugins/pro-motion/skills/*` को `~/.codex/skills/` में कॉपी करें। यह स्किल खुले [Agent Skills](https://agentskills.io) मानक का पालन करती है, इसलिए Claude Code, Codex और SKILL.md पढ़ने वाले किसी भी एजेंट में चलती है।
-
-**अन्य एजेंट** (Cursor, Gemini CLI, GitHub Copilot और skills CLI द्वारा समर्थित अन्य एजेंट):
-
-```bash
-npx skills add jack-reson8/pro-motion
-```
-
 ## इस्तेमाल कैसे करें
 
 बस ट्रैक के साथ माँगिए:
@@ -85,31 +88,17 @@ Claude स्किल की प्रक्रिया पर चलता �
 
 ## अंदर क्या है
 
-```
-plugins/pro-motion/skills/pro-motion/
-├── SKILL.md                    # पद्धति (Claude इसे पढ़ता है)
-├── scripts/
-│   ├── setup.sh                # एक कमांड में प्रोजेक्ट सेटअप
-│   ├── analyze_music.py        # टेम्पो, ग्रिड, ऑनसेट, स्पेक्ट्रोग्राम
-│   ├── audio_post.py           # बीट पर बैठने वाले SFX, स्टटर, लूप, लाउडनेस
-│   ├── render-fast.js          # समानांतर रेंडर, स्टिल मोड, ऑडियो mux
-│   ├── contact_sheet.sh        # दिए गए सेकंड के फ़्रेम → एक इमेज
-│   ├── ref_frames.sh           # रेफ़रेंस वीडियो → 24 फ़्रेम की शीट (yt-dlp)
-│   ├── cutout.swift            # सब्जेक्ट मास्क (macOS Vision)
-│   └── faces.swift             # चेहरे के बॉक्स (macOS Vision)
-├── assets/template/            # campaign.md · audio-plan.md · film.html · film.js (चलने योग्य डेमो) · motion-lib.js · fx-demo.html · OFL फ़ॉन्ट
-└── references/
-    ├── unconventional-marketing.md  # 12 स्टंट लीवर → चरण → केस → कैसे लागू करें
-    ├── campaign-cases.md       # फैल चुके लॉन्च मैकेनिक
-    ├── audio-first.md          # कैंपेन का केंद्र, ऑडियो प्लान, जनरेटर प्रॉम्प्ट
-    ├── vfx-techniques.md       # ट्रांज़िशन, रिदम, AE / Blender / स्टाइलाइज़्ड लुक: स्रोत · पैरामीटर · लाइब्रेरी कॉल
-    ├── sourcing.md             # रेफ़रेंस कैसे ढूँढें और पढ़ें
-    ├── research-notes.md       # टेक्नीक शीट के उदाहरण
-    ├── aesthetic-checklist.md  # कहानी · मोशन · टाइप · मटीरियल · भाषाएँ · डिलीवरी
-    └── lessons.md              # पहले ही चुकाई जा चुकी बग और पसंद की गलतियाँ
+```text
+plugins/pro-motion/skills/
+├── pro-motion-web/   assets/motion-lab/ · references/web-kb/
+├── pro-motion-mg/    SKILL.md
+├── pro-motion-p5/    assets/tide.html
+├── pro-motion-aigc/  assets/kiln.json · scripts/shot_compiler.py
+├── pro-motion-3d/    scripts/shot_probe.py
+└── pro-motion/       assets/template/ · scripts/ · references/
 ```
 
-## सिद्धांत (संक्षेप में)
+## pro-motion-mg · सिद्धांत (संक्षेप में)
 
 1. **संगीत ही एडिट है।** स्पेक्ट्रोग्राम पढ़िए; हर मूवमेंट को मैप किए गए इवेंट पर उतारिए।
 2. **असली फ़्रेम देखिए, याददाश्त से डिज़ाइन मत कीजिए।**
@@ -121,6 +110,6 @@ plugins/pro-motion/skills/pro-motion/
 
 ## लाइसेंस
 
-कोड और दस्तावेज़: MIT (देखें `LICENSE`)। साथ में दिए गए फ़ॉन्ट: SIL Open Font License 1.1 (Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — देखें `assets/template/assets/fonts/LICENSES.md`। `ref_frames.sh` से डाउनलोड किए गए रेफ़रेंस केवल निजी अध्ययन के लिए हैं; उन्हें दोबारा वितरित न करें।
+कोड और दस्तावेज़: MIT (देखें `LICENSE`)। साथ में दिए गए फ़ॉन्ट: SIL Open Font License 1.1 (Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — देखें [LICENSES.md](plugins/pro-motion/skills/pro-motion/assets/template/assets/fonts/LICENSES.md)। `ref_frames.sh` से डाउनलोड किए गए रेफ़रेंस केवल निजी अध्ययन के लिए हैं; उन्हें दोबारा वितरित न करें।
 
 योगदान का स्वागत है — ख़ासकर नए मोशन प्रिमिटिव, ट्रांज़िशन, टेक्नीक शीट और सीख। देखें `CONTRIBUTING.md`।

@@ -5,6 +5,8 @@ description: "Pro Motion · MG: make a high-taste motion-graphics launch film, b
 
 # Pro Motion · MG — film in code, audio first (launch · brand · TVC · promo · explainer)
 
+When resuming work from another model or session, use the [handoff example](../pro-motion/references/handoff.md) to preserve approved decisions and verify available evidence.
+
 For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
 
 **Every Pro Motion route** also passes the **Premium floor** at the top of `core/references/aesthetic-checklist.md` (`core/scripts/premium_check.py` ✓ on every style frame and render): Jack 2026-10-27「不显得廉价 高级有审美是很重要的」.

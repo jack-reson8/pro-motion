@@ -1,5 +1,7 @@
 # Privacy
 
-pro-motion is a skill: instructions, references and local helper scripts that run on your own machine. It has no server, collects no data, uses no analytics and stores nothing outside the folders you work in. Any network request is one you asked for (for example, a page or video you named), sent directly from your machine.
+Pro Motion ships five creative skills and local scripts. The project runs no analytics service. Your agent and any model or hosting provider you choose have their own data policies.
 
-Questions: open an issue at https://github.com/jack-reson8/pro-motion/issues
+Reference collection contacts external sites. Installing dependencies can contact package registries and download a browser. Tools can write project files, caches and rendered media. Review the inputs before sending reference material to an external service.
+
+For privacy questions, use the [issue tracker](https://github.com/jack-reson8/pro-motion/issues). Keep private inputs and credentials out of public reports.

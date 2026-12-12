@@ -5,6 +5,8 @@ description: "Pro Motion · p5: make 7–15 s generative / p5.js / shader art sh
 
 # Pro Motion · p5 — art shorts, picture first
 
+When resuming work from another model or session, use the [handoff example](../pro-motion/references/handoff.md) to preserve approved decisions and verify available evidence.
+
 For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
 
 Part of the Pro Motion collection. Ads and launch films are `pro-motion-mg` (audio first); here the order is the opposite: the picture is approved first, the music is fitted afterwards. Jack 2026-10-27:「画面好看第一位 后面再根据音乐调整」.

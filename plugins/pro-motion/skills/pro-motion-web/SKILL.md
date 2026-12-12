@@ -5,6 +5,8 @@ description: "Pro Motion · Web: build stylized websites, landing pages, officia
 
 # Pro Motion · Web — a website is a film that waits for a finger
 
+When resuming work from another model or session, use the [handoff example](../pro-motion/references/handoff.md) to preserve approved decisions and verify available evidence.
+
 For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
 
 Part of the Pro Motion collection (films: `pro-motion-mg`; AI films: `pro-motion-aigc`; 3D: `pro-motion-3d`; art shorts: `pro-motion-p5`). Shared tools are in `core/` (`core/scripts/premium_check.py`, `core/references/aesthetic-checklist.md`, `core/references/brand-system.md`).

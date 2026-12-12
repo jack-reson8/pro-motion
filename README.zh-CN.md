@@ -1,13 +1,56 @@
-# Pro Motion · 五种动态设计工作流
+# Pro Motion · 给 Codex 和 Claude Code 的五个创意 Skill
 
 [English](README.md) | 简体中文 | [日本語](README.ja.md) | [한국어](README.ko.md) | [Tiếng Việt](README.vi.md) | [हिन्दी](README.hi.md)
 
-<p align="center"><img src="docs/share.png" alt="Pro Motion: music in, launch film out" width="100%"></p>
-<p align="center"><img src="docs/proof.zh.png" alt="proof" width="100%"></p>
-<p align="center"><sub>属于 <a href="https://github.com/jack-reson8/copy-that"><b>Copy That</b></a> 系列 · 一行命令装全套</sub></p>
-<p align="center"><a href="https://jack-reson8.github.io/skill-skill/check/"><img src="https://img.shields.io/badge/skill%20health-100%2F100-brightgreen" alt="skill health 100/100"></a></p>
+从一个小场景开始。比如拍一只手作陶杯，网页可以让人拖动比较杯口，影片可以让杯沿随着敲击声振动。五条路线共用参考分析、镜头衔接和交付检查工具。
 
-**给 Claude 一个产品(带上曲子，或者让它先帮你策划曲子),它会交给你一支有设计感、不是模板的发布片、品牌片或 TVC。片子用代码渲染，每个动作都卡在拍子上，几分钟出片。**
+- [`pro-motion-web`](plugins/pro-motion/skills/pro-motion-web/SKILL.md) · 交互网站与滚动叙事
+- [`pro-motion-mg`](plugins/pro-motion/skills/pro-motion-mg/SKILL.md) · 音乐驱动的动态图形影片
+- [`pro-motion-p5`](plugins/pro-motion/skills/pro-motion-p5/SKILL.md) · 生成艺术与循环短片
+- [`pro-motion-aigc`](plugins/pro-motion/skills/pro-motion-aigc/SKILL.md) · AI 影片分镜与镜头规划
+- [`pro-motion-3d`](plugins/pro-motion/skills/pro-motion-3d/SKILL.md) · Blender 产品影片
+
+[跨模型接力](plugins/pro-motion/skills/pro-motion/references/handoff.md) · GPT-6.3 Astra / Claude Opus 5.6 / Gemini 4 Krypton
+
+[v1.2.0 · Motion Lab.html + Tidal Eye.html](https://github.com/jack-reson8/pro-motion/releases/tag/v1.2.0)
+
+[![Motion Lab · five interactive studies](docs/Motion-Frames.jpg)](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/)
+
+## 安装
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add jack-reson8/pro-motion
+codex plugin add pro-motion@pro-motion
+```
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add jack-reson8/pro-motion
+claude plugin install pro-motion@pro-motion
+```
+
+手动安装时，把克隆目录下的五个 Skill 和共享核心一起复制到客户端的 skills 目录，保留符号链接。
+
+## 在本地试用案例
+
+```bash
+git clone https://github.com/jack-reson8/pro-motion.git
+cd pro-motion
+python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py
+```
+
+Python 3.10+ · Node.js 18+ · Chromium · FFmpeg / ffprobe · NumPy / SciPy / Pillow / Matplotlib
+
+[Studio](plugins/pro-motion/skills/pro-motion/references/studio-method.md) · [Motion Lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/) · [React Bits + Motion + Drei](plugins/pro-motion/skills/pro-motion-web/references/web-kb/libraries.md) · [Tidal Eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) · [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json) · [QA](CONTRIBUTING.md)
+
+[![Tidal Eye · loop](docs/Tidal-Eye.jpg)](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)
+
+> `$pro-motion-web` 保持杯子静止，让一道反光随滚动勾出杯沿。支持键盘比较两只杯子，并为减少动态效果的用户保留静态对照。
+
+## pro-motion-mg · 音乐驱动的动态图形影片
 
 <table><tr>
 <td align="center"><img src="docs/showcase-launch.gif" width="260"><br><sub><b>发布片</b>:产品界面、会表演的效果、5 种语言版本</sub></td>
@@ -15,31 +58,7 @@
 <td align="center"><img src="docs/demo.gif" width="260"><br><sub><b>起步模板</b>:安装后自带的 8 秒演示</sub></td>
 </tr></table>
 
-<sub>以上为用这个 skill 给 <b>Tutti</b>(年轻人的照片玩法 App)做的片子。完整版在 <a href="https://github.com/jack-reson8/pro-motion/releases">最新 Release</a> 里。</sub>
-
-现在大部分"AI 视频"要么是模板，要么是没法精确控制的生成片段。Pro Motion 走第三条路：先把音乐当成营销资产来策划，再让 Claude 把片子写成代码——画布上一个确定性的 `render(t)`。
-这样做的好处是：
-- 每个动作都能精确卡到十六分音符;
-- 每个转场都是设计出来的;
-- 任何一个镜头都能按时间点修改，几秒钟重新渲染。
-
-它是从一个真实项目里沉淀出来的方法。那个项目改了大约十轮，被否掉的原因包括"像 PPT""素材丑""字浮在画面上""我说的是风格化，不是波普"。**起作用的是方法，所以这个 skill 沉淀的就是方法。**
-
-## 五个 skill，一次安装
-
-Pro Motion 是一个合集。每个 skill 单独触发，共用一层工具：开工前选工具、不廉价底线、参考抽帧、音乐分析。
-
-| Skill | 做什么 | 顺序 |
-|---|---|---|
-| `pro-motion-mg` | 代码渲染的发布片、品牌片、TVC、讲解视频 | 音频先行 |
-| `pro-motion-web` | 官网、落地页、WebGL 首屏 | 喜欢的参考 → 拆层 → 技法表 → 风格帧 → 搭建 |
-| `pro-motion-p5` | p5.js / shader 艺术短片 | 画面先行，再配音乐 |
-| `pro-motion-aigc` | AI 生成电影、TVC、预告重制（Seedance、Kling、GPT Image） | 故事 → 镜头表 → 分镜 → 动态分镜 → 付费生成，每段有闸门 |
-| `pro-motion-3d` | Blender 产品片、乐高片、歌词 PV | 先测一帧 → 渲染 → 保颗粒收尾，桌面版加手机版 |
-
-每条路线都从同一步开始：写 `docs/tools.md`，每个需要列三个候选，用 `tools_check.py` 检查。
-
-## pro-motion-mg 的步骤
+<sub>以上为用这个 skill 给 <b>Tutti</b>(年轻人的照片玩法 App)做的片子。完整版在 <a href="https://github.com/jack-reson8/pro-motion/releases/tag/v1.1.0">v1.1.0</a> 里。</sub>
 
 | 步骤 | Claude 做的事 |
 |---|---|
@@ -55,51 +74,6 @@ Pro Motion 是一个合集。每个 skill 单独触发，共用一层工具：�
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="音乐分析:频谱图、能量包络和节拍网格"></p>
 
-## 安装自检与案例
-
-在仓库根目录运行 `python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py`。五个入口共享同级的 pro-motion 目录。手动安装需保留符号链接。脚本不会安装软件。音画验收需要 FFmpeg、FFprobe、Pillow、NumPy 和 SciPy。按任务选读[跨媒介案例](plugins/pro-motion/skills/pro-motion/references/studio-method.md)、[动效实验](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/index.html)、[循环艺术](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)与[分镜输入](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json)。
-
-## 安装
-
-**作为 Claude Code 插件(推荐)**
-
-会话里一行搞定:`/plugin install pro-motion --marketplace jack-reson8/pro-motion`;也可以在终端里:
-
-```bash
-claude plugin marketplace add jack-reson8/pro-motion
-claude plugin install pro-motion@pro-motion
-```
-
-**作为普通 skill**
-
-```bash
-git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
-```
-
-环境要求：
-- Node 18 以上;
-- Python 3,并装好 numpy、scipy、matplotlib;
-- Chrome 或 Chromium(会自动查找，也可以用 `CHROME=/路径` 指定);
-- 人像抠图需要 macOS 14 以上。
-
-MG 的 Node 依赖通过 setup.sh --yes 在项目内安装。
-
-**Codex**（CLI 或 ChatGPT 桌面版）：
-
-```bash
-codex plugin marketplace add jack-reson8/pro-motion
-codex plugin add pro-motion@pro-motion
-```
-
-也可以把 `plugins/pro-motion/skills/*` 复制到 `~/.codex/skills/`。Skill 遵循 [Agent Skills](https://agentskills.io) 开放标准，Claude Code、Codex 以及任何能读取 SKILL.md 的 agent 都能用。
-
-**其他 agent**（Cursor、Gemini CLI、GitHub Copilot 等 skills CLI 支持的 agent）：
-
-```bash
-npx skills add jack-reson8/pro-motion
-```
-
 ## 怎么用
 
 直接说需求，并附上曲子：
@@ -114,20 +88,17 @@ Claude 会按 skill 的流程走：分析音乐，用联系表做调研，给你
 
 ## 目录结构
 
-```
+```text
 plugins/pro-motion/skills/
-├── pro-motion-mg/     SKILL.md                      # MG films, audio first
-├── pro-motion-web/    SKILL.md, references/web-craft.md, web-kb/, scripts/web_*.js|py, assets/web-hero/
-├── pro-motion-p5/     SKILL.md, references/digital-art-short.md
-├── pro-motion-aigc/   SKILL.md, references/film-system.md · cg-film-look.md · style-prompts.md, scripts/shot_compiler.py · ai_film_gate.py · light_check.py
-├── pro-motion-3d/     SKILL.md, references/blender-recipes.md · pitfalls.md, scripts/finish.sh
-└── pro-motion/        shared core (every skill links to it as core/)
-    ├── scripts/       tools_check.py · premium_check.py · ship_check.py · film_gate.py · refs_gate.py · setup.sh · analyze_music.py · music_events.py · render-fast.js · ref_frames.sh · cutout.swift …
-    ├── assets/template/
-    └── references/    tool-scout.md · aesthetic-checklist.md · audio-first.md · vfx-techniques.md · sourcing.md · voice-casting.md · creative-process.md · brand-system.md · unconventional-marketing.md · campaign-cases.md · lessons.md
+├── pro-motion-web/   assets/motion-lab/ · references/web-kb/
+├── pro-motion-mg/    SKILL.md
+├── pro-motion-p5/    assets/tide.html
+├── pro-motion-aigc/  assets/kiln.json · scripts/shot_compiler.py
+├── pro-motion-3d/    scripts/shot_probe.py
+└── pro-motion/       assets/template/ · scripts/ · references/
 ```
 
-## 核心原则
+## pro-motion-mg · 核心原则
 
 1. **音乐就是剪辑表。** 先读频谱，再让每个动作落在节点上。
 2. **看真实的帧，不凭记忆设计。**
@@ -139,6 +110,6 @@ plugins/pro-motion/skills/
 
 ## 许可
 
-代码和文档采用 MIT 协议（见 `LICENSE`）。内置字体(Patrick Hand、Yomogi、Gaegu、站酷快乐体)采用 SIL OFL 1.1 协议，详见 `assets/template/assets/fonts/LICENSES.md`。用 `ref_frames.sh` 下载的参考视频仅供个人学习，请勿再分发。
+代码和文档采用 MIT 协议（见 `LICENSE`）。内置字体(Patrick Hand、Yomogi、Gaegu、站酷快乐体)采用 SIL OFL 1.1 协议，详见 [LICENSES.md](plugins/pro-motion/skills/pro-motion/assets/template/assets/fonts/LICENSES.md)。用 `ref_frames.sh` 下载的参考视频仅供个人学习，请勿再分发。
 
 欢迎贡献，尤其是新的动效原语、转场、技法卡和踩坑记录。详见 `CONTRIBUTING.md`。

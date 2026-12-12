@@ -5,6 +5,8 @@ description: "Pro Motion · AIGC: make AI generated films, TVCs, shorts and trai
 
 # AI generated film（AI 生成的 TVC、短片、动画片）
 
+When resuming work from another model or session, use the [handoff example](../pro-motion/references/handoff.md) to preserve approved decisions and verify available evidence.
+
 For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
 
 Pro Motion 合集里的 AI 生成电影路线。代码渲染的 MG 片用 `pro-motion-mg`，Blender 真实 3D 用 `pro-motion-3d`。共用的脚本和知识在 `core/`。每一阶段产出文件，闸门读文件，不靠自觉。

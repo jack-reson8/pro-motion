@@ -5,6 +5,8 @@ description: "Pro Motion · 3D: make product films, LEGO / toy films and lyric P
 
 # Pro Motion · 3D — real renders in Blender
 
+When resuming work from another model or session, use the [handoff example](../pro-motion/references/handoff.md) to preserve approved decisions and verify available evidence.
+
 For a new direction or a cross-media handoff, read the relevant row of [one brief across five media](core/references/studio-method.md). For a focused repair keep approved choices. Use `python3 core/scripts/doctor.py` to diagnose a partial install.
 
 Pro Motion 合集里的真实 3D 路线：不用生成式模型，光、材质、镜头都在 Blender 里真算。代码 2D 片用 `pro-motion-mg`，AI 生成用 `pro-motion-aigc`。共用工具在 `core/`。配方和参数在 `references/blender-recipes.md`，踩坑表在 `references/pitfalls.md`。

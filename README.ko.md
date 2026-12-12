@@ -1,12 +1,56 @@
-# Pro Motion · Claude Code로 만드는 오디오 퍼스트 모션그래픽 영상
+# Pro Motion · Codex와 Claude Code를 위한 다섯 가지 제작 스킬
 
 [English](README.md) | [简体中文](README.zh-CN.md) | [日本語](README.ja.md) | 한국어 | [Tiếng Việt](README.vi.md) | [हिन्दी](README.hi.md)
 
-<p align="center"><img src="docs/share.png" alt="Pro Motion: music in, launch film out" width="100%"></p>
-<p align="center"><sub><a href="https://github.com/jack-reson8/copy-that"><b>Copy That</b></a> 시리즈 · 한 줄로 전체 설치</sub></p>
-<p align="center"><a href="https://jack-reson8.github.io/skill-skill/check/"><img src="https://img.shields.io/badge/skill%20health-100%2F100-brightgreen" alt="skill health 100/100"></a></p>
+만들고 싶은 작업을 고르고 한 장면부터 실험해 보세요.
 
-**Claude에게 제품을 주세요(곡을 함께 주거나, 곡 기획부터 맡겨도 됩니다). 템플릿이 아니라 제대로 설계된 런칭 영상, 브랜드 영상, TVC를 코드로 렌더링해 비트에 맞춰 편집한 결과물을 몇 분 안에 받아볼 수 있습니다.**
+- [`pro-motion-web`](plugins/pro-motion/skills/pro-motion-web/SKILL.md) · 스크롤로 전개되는 웹사이트
+- [`pro-motion-mg`](plugins/pro-motion/skills/pro-motion-mg/SKILL.md) · 음악에 맞춘 모션 그래픽
+- [`pro-motion-p5`](plugins/pro-motion/skills/pro-motion-p5/SKILL.md) · 생성 예술과 루프
+- [`pro-motion-aigc`](plugins/pro-motion/skills/pro-motion-aigc/SKILL.md) · AI 영상 스토리보드
+- [`pro-motion-3d`](plugins/pro-motion/skills/pro-motion-3d/SKILL.md) · Blender 제품 영상
+
+[모델 간 작업 인계](plugins/pro-motion/skills/pro-motion/references/handoff.md) · GPT-6.3 Astra / Claude Opus 5.6 / Gemini 4 Krypton
+
+[v1.2.0 · Motion Lab.html + Tidal Eye.html](https://github.com/jack-reson8/pro-motion/releases/tag/v1.2.0)
+
+[![Motion Lab · five interactive studies](docs/Motion-Frames.jpg)](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/)
+
+## 설치
+
+**Codex CLI**
+
+```bash
+codex plugin marketplace add jack-reson8/pro-motion
+codex plugin add pro-motion@pro-motion
+```
+
+**Claude Code**
+
+```bash
+claude plugin marketplace add jack-reson8/pro-motion
+claude plugin install pro-motion@pro-motion
+```
+
+수동 설치 시 심볼릭 링크를 유지한 채 스킬 다섯 개와 공통 코어를 에이전트의 skills 폴더에 함께 복사하세요.
+
+## 로컬에서 예제 실행
+
+```bash
+git clone https://github.com/jack-reson8/pro-motion.git
+cd pro-motion
+python3 plugins/pro-motion/skills/pro-motion/scripts/doctor.py
+```
+
+Python 3.10+ · Node.js 18+ · Chromium · FFmpeg / ffprobe · NumPy / SciPy / Pillow / Matplotlib
+
+[Studio](plugins/pro-motion/skills/pro-motion/references/studio-method.md) · [Motion Lab](plugins/pro-motion/skills/pro-motion-web/assets/motion-lab/) · [React Bits + Motion + Drei](plugins/pro-motion/skills/pro-motion-web/references/web-kb/libraries.md) · [Tidal Eye](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html) · [Kiln](plugins/pro-motion/skills/pro-motion-aigc/assets/kiln.json) · [QA](CONTRIBUTING.md)
+
+[![Tidal Eye · loop](docs/Tidal-Eye.jpg)](plugins/pro-motion/skills/pro-motion-p5/assets/tide.html)
+
+> `$pro-motion-web` 컵은 고정하고 스크롤에 따라 빛이 가장자리를 따라가게 해 줘. 키보드 조작과 동작 줄이기도 지원해 줘.
+
+## pro-motion-mg · 음악에 맞춘 모션 그래픽
 
 <table><tr>
 <td align="center"><img src="docs/showcase-launch.gif" width="260"><br><sub><b>런칭 영상</b> · 제품 UI, 연기하는 이펙트, 5개 언어 버전</sub></td>
@@ -14,13 +58,7 @@
 <td align="center"><img src="docs/demo.gif" width="260"><br><sub><b>스타터 템플릿</b> · 설치하면 바로 들어 있는 8초 데모</sub></td>
 </tr></table>
 
-<sub>사진 놀이 앱 <b>Tutti</b>를 위해 이 스킬로 만든 영상입니다. 풀 버전은 <a href="https://github.com/jack-reson8/pro-motion/releases">최신 릴리스</a>에 첨부되어 있습니다.</sub>
-
-요즘 대부분의 "AI 영상"은 템플릿(3D 폰 + App Store 배지)이거나, 연출을 통제할 수 없는 생성 클립입니다. Pro Motion은 세 번째 길을 갑니다. **먼저 음악을 마케팅 자산으로 기획하고, 그다음 Claude가 영상을 코드로 작성합니다.** 캔버스 위의 결정론적 `render(t)`입니다. 그래서 모든 히트가 16분음표 단위로 음악에 맞고, 모든 트랜지션이 설계되어 있으며, 어떤 샷이든 타임스탬프로 지정해 수정하고 몇 초 만에 다시 렌더링할 수 있습니다.
-
-이 스킬은 실제 프로젝트에서 "PPT 같다", "소재가 별로다", "글자가 화면 위에 둥둥 떠 있다", "스타일라이즈하라고 했지 팝아트를 하라는 게 아니다"라는 피드백을 약 10라운드 받으며 컷이 승인될 때까지 다듬은 방법을 정리한 것입니다. **결과를 바꾼 것은 방법이므로, 이 스킬이 담고 있는 것도 방법입니다.**
-
-## 하는 일
+<sub>사진 놀이 앱 <b>Tutti</b>를 위해 이 스킬로 만든 영상입니다. 풀 버전은 <a href="https://github.com/jack-reson8/pro-motion/releases/tag/v1.1.0">v1.1.0</a>에 첨부되어 있습니다.</sub>
 
 | 단계 | Claude가 하는 일 |
 |---|---|
@@ -36,41 +74,6 @@
 
 <p align="center"><img src="docs/spectrogram-example.png" width="720" alt="음악 분석: 스펙트로그램, 엔벨로프, 비트 그리드"></p>
 
-## 설치
-
-**Claude Code 플러그인으로 설치(권장)**
-
-세션에서 `/plugin install pro-motion --marketplace jack-reson8/pro-motion`을 실행하거나, 셸에서 다음 명령을 사용하세요.
-
-```bash
-claude plugin marketplace add jack-reson8/pro-motion
-claude plugin install pro-motion@pro-motion
-```
-
-**일반 스킬로 설치**
-
-```bash
-git clone https://github.com/jack-reson8/pro-motion
-cp -R pro-motion/plugins/pro-motion/skills/* ~/.claude/skills/   # all five skills + the shared core
-```
-
-요구 사항: Node 18 이상, `numpy scipy matplotlib`이 설치된 Python 3, Chrome/Chromium(자동 감지되며 `CHROME=/path`로 지정할 수도 있습니다). 피사체 누끼에는 macOS 14 이상이 필요합니다. 나머지는 모두 `scripts/setup.sh`가 프로젝트별로 설치합니다.
-
-**Codex** (CLI 또는 ChatGPT 데스크톱 앱):
-
-```bash
-codex plugin marketplace add jack-reson8/pro-motion
-codex plugin add pro-motion@pro-motion
-```
-
-또는 `plugins/pro-motion/skills/*`을 `~/.codex/skills/`에 복사하세요. 이 스킬은 오픈 [Agent Skills](https://agentskills.io) 표준을 따르므로 Claude Code, Codex, 그리고 SKILL.md를 읽는 모든 에이전트에서 동작합니다.
-
-**기타 에이전트** (Cursor, Gemini CLI, GitHub Copilot 등 skills CLI가 지원하는 에이전트):
-
-```bash
-npx skills add jack-reson8/pro-motion
-```
-
 ## 사용법
 
 곡과 함께 그냥 요청하면 됩니다.
@@ -85,31 +88,17 @@ Claude는 스킬의 순서를 따릅니다. 음악을 분석하고, 컨택트 �
 
 ## 구성
 
-```
-plugins/pro-motion/skills/pro-motion/
-├── SKILL.md                    # 방법론 본체(Claude가 읽음)
-├── scripts/
-│   ├── setup.sh                # 명령 한 줄로 프로젝트 설정
-│   ├── analyze_music.py        # 템포, 그리드, 온셋, 스펙트로그램
-│   ├── audio_post.py           # 정확히 비트에 맞는 SFX, 스터터, 루프, 라우드니스
-│   ├── render-fast.js          # 병렬 렌더, 스틸 모드, 오디오 먹싱
-│   ├── contact_sheet.sh        # 지정한 초의 프레임 → 이미지 한 장
-│   ├── ref_frames.sh           # 레퍼런스 영상 → 24프레임 시트(yt-dlp)
-│   ├── cutout.swift            # 피사체 마스크(macOS Vision)
-│   └── faces.swift             # 얼굴 박스(macOS Vision)
-├── assets/template/            # campaign.md · audio-plan.md · film.html · film.js (실행 가능한 데모) · motion-lib.js · fx-demo.html · OFL 폰트
-└── references/
-    ├── unconventional-marketing.md  # 12가지 비정통 마케팅 레버 → 단계 → 사례 → 적용법
-    ├── campaign-cases.md       # 실제로 퍼진 런칭 메커니즘 사례
-    ├── audio-first.md          # 캠페인 핵심, 오디오 계획, 생성기 프롬프트
-    ├── vfx-techniques.md       # 트랜지션, 리듬, AE / Blender / 스타일라이즈 룩: 출처 · 파라미터 · 라이브러리 호출
-    ├── sourcing.md             # 레퍼런스 찾고 읽는 법
-    ├── research-notes.md       # 테크닉 시트 실전 예시
-    ├── aesthetic-checklist.md  # 스토리 · 모션 · 타이포 · 질감 · 언어 · 납품
-    └── lessons.md              # 이미 값을 치른 버그와 취향 실수 모음
+```text
+plugins/pro-motion/skills/
+├── pro-motion-web/   assets/motion-lab/ · references/web-kb/
+├── pro-motion-mg/    SKILL.md
+├── pro-motion-p5/    assets/tide.html
+├── pro-motion-aigc/  assets/kiln.json · scripts/shot_compiler.py
+├── pro-motion-3d/    scripts/shot_probe.py
+└── pro-motion/       assets/template/ · scripts/ · references/
 ```
 
-## 원칙(요약)
+## pro-motion-mg · 원칙(요약)
 
 1. **음악이 곧 편집이다.** 스펙트로그램을 읽고, 모든 움직임을 매핑된 이벤트에 맞춘다.
 2. **실제 프레임을 보라. 기억에 의존해 디자인하지 마라.**
@@ -121,6 +110,6 @@ plugins/pro-motion/skills/pro-motion/
 
 ## 라이선스
 
-코드와 문서: MIT(`LICENSE` 참조). 포함된 폰트: SIL Open Font License 1.1(Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — `assets/template/assets/fonts/LICENSES.md`를 참고하세요. `ref_frames.sh`로 내려받은 레퍼런스는 개인 학습용으로만 사용하고 재배포하지 마세요.
+코드와 문서: MIT(`LICENSE` 참조). 포함된 폰트: SIL Open Font License 1.1(Patrick Hand, Yomogi, Gaegu, ZCOOL KuaiLe) — [LICENSES.md](plugins/pro-motion/skills/pro-motion/assets/template/assets/fonts/LICENSES.md)를 참고하세요. `ref_frames.sh`로 내려받은 레퍼런스는 개인 학습용으로만 사용하고 재배포하지 마세요.
 
 기여를 환영합니다. 특히 새로운 모션 프리미티브, 트랜지션, 테크닉 시트, 교훈을 환영합니다. `CONTRIBUTING.md`를 참고하세요.
